@@ -12,10 +12,15 @@ $('#l-en').onclick = () => lang('en', 1); $('#l-gu').onclick = () => lang('gu', 
 
 // menu
 const menu = $('#menu'), burger = $('#burger');
-const shut = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); };
-burger.onclick = () => burger.setAttribute('aria-expanded', menu.classList.toggle('open'));
+const bar = $('header');
+const shut = () => { bar.classList.remove('open'); burger.setAttribute('aria-expanded', false); };
+burger.onclick = () => burger.setAttribute('aria-expanded', bar.classList.toggle('open'));
 menu.addEventListener('click', e => e.target.closest('a') && shut());
 addEventListener('keydown', e => e.key === 'Escape' && shut());
+
+// the glass bar turns white once the navy top has scrolled away
+const solid = () => bar.classList.toggle('solid', scrollY > 60);
+addEventListener('scroll', solid, { passive: true }); solid();
 
 // doctor tabs on Our services
 const tabs = $$('[role=tab]');
@@ -100,26 +105,32 @@ if (hi && hi.showModal) {
 if (calm || !('IntersectionObserver' in window)) return;
 // icons run only while they are on screen
 const seen = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('off', !x.isIntersecting)), { rootMargin: '80px' });
-$$('.cards li,.depts a,.stat li,.fac li').forEach(e => seen.observe(e));
+$$('.cards li,.depts a,.fac li').forEach(e => seen.observe(e));
 // quiet slide when a block enters, going down or coming back up
 const slide = new IntersectionObserver(es => es.forEach(x => { const c = x.target.classList; if (x.isIntersecting) c.add('on'); else { c.remove('on'); x.target.style.setProperty('--s', x.boundingClientRect.top < 0 ? -1 : 1); } }));
 const wide = innerWidth > 700;
 const set = (q, f) => $$(q).forEach((el, i) => { const p = f(i); for (const k in p) el.style.setProperty('--' + k, p[k]); const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight) el.classList.add('on'); el.classList.add('mv'); slide.observe(el); });
-set('.hd', () => ({ y: '22px' }));
+set('.hd', () => ({}));
 set('.cards:not(.tiles)>li,.depts a,.docs article,.reach>a,.fac li', i => ({ y: '26px', d: wide ? i % 4 * .06 + 's' : '0s' }));
 set('.ph', i => ({ x: i % 2 ? '24px' : '-24px' }));
 set('.two>*', i => ({ x: i % 2 ? '28px' : '-28px' }));
 
-// mouse: a dot that leads and a ring that follows, taking the logo's corner shape over anything clickable
+// mouse, ported from aimcos.in: dot, trailing glass ring, soft light, click pulse, buttons that lean in
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  const dot = $('#dot'), ring = $('#ring'); let x = 0, y = 0, rx = 0, ry = 0, run = 0;
-  const step = () => { rx += (x - rx) * .18; ry += (y - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; run = Math.abs(x - rx) + Math.abs(y - ry) > .2 ? requestAnimationFrame(step) : 0; };
+  const el = $('.cursor'), to = { x: 0, y: 0 }, parts = [['.cursor-dot', .45], ['.cursor-ring', .16], ['.cursor-glow', .07]].map(([q, k]) => ({ n: $(q), k, x: 0, y: 0 }));
+  let run = 0, shown = false, mag = null; el.classList.add('is-on');
+  const step = () => { let far = 0; parts.forEach(p => { p.x += (to.x - p.x) * p.k; p.y += (to.y - p.y) * p.k; far += Math.abs(to.x - p.x) + Math.abs(to.y - p.y); p.n.style.translate = `${p.x}px ${p.y}px`; }); run = far > .3 ? requestAnimationFrame(step) : 0; };
+  const free = () => { if (mag) { mag.style.transition = 'translate .7s cubic-bezier(.16,1,.3,1),background .3s'; mag.style.translate = '0 0'; } mag = null; };
   addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
-    if (!root.classList.contains('live')) { rx = x; ry = y; root.classList.add('live'); }
-    dot.style.transform = `translate(${x}px,${y}px)`; root.classList.toggle('hot', !!e.target.closest('a,button,summary,input')); if (!run) run = requestAnimationFrame(step);
+    if (e.pointerType !== 'mouse') return; to.x = e.clientX; to.y = e.clientY;
+    if (!shown) { shown = true; parts.forEach(p => { p.x = to.x; p.y = to.y; }); el.classList.add('is-visible'); }
+    const t = e.target instanceof Element ? e.target : null, hit = t && t.closest('a,button,summary,input');
+    const state = hit ? (hit.matches('input') ? 'field' : 'link') : ''; if (el.dataset.state !== state) el.dataset.state = state;
+    const m = t && t.closest('.btn,.float'); if (m !== mag) free();
+    if (m) { mag = m; const b = m.getBoundingClientRect(), o = (m.style.translate || '0 0').split(' ').map(parseFloat); m.style.transition = 'translate .25s ease-out,background .3s'; m.style.translate = `${(e.clientX - (b.left - o[0] + b.width / 2)) * .14}px ${(e.clientY - (b.top - (o[1] || 0) + b.height / 2)) * .2}px`; }
+    if (!run) run = requestAnimationFrame(step);
   }, { passive: true });
-  addEventListener('pointerdown', () => root.classList.add('press')); addEventListener('pointerup', () => root.classList.remove('press'));
-  root.addEventListener('mouseleave', () => root.classList.remove('live'));
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; const p = document.createElement('span'); p.className = 'cursor-pulse'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px'; p.onanimationend = () => p.remove(); el.append(p); });
+  root.addEventListener('mouseleave', () => { el.classList.remove('is-visible'); free(); }); root.addEventListener('mouseenter', () => shown && el.classList.add('is-visible'));
 }
 })();
