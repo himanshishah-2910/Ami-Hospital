@@ -22,41 +22,50 @@ addEventListener('keydown', e => e.key === 'Escape' && shut());
 const solid = () => bar.classList.toggle('solid', scrollY > 60);
 addEventListener('scroll', solid, { passive: true }); solid();
 
-// doctor tabs on Our services
-const tabs = $$('[role=tab]');
-const center = b => { const r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
-function tab(b, focus) {
-  tabs.forEach(x => { const on = x === b, p = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; p.hidden = !on; p.classList.toggle('swap', on); });
-  center(b); if (focus) b.focus({ preventScroll: true });
-}
-tabs.forEach((b, i) => {
-  b.onclick = () => tab(b);
-  b.onkeydown = e => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); tab(tabs[(n + tabs.length) % tabs.length], 1); } };
-});
-
-// filters: surgery table and questions
-const words = $('#find'), none = $('#none');
-function filter(box, v) {
-  const key = box.dataset.for, q = words && key === 'faq' ? words.value.trim().toLowerCase() : ''; let n = 0;
-  $$('button', box).forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-pressed', on); if (on) center(b); });
-  $$('[data-' + key + ']').forEach(r => { r.hidden = !((v === 'all' || r.dataset[key] === v) && (!q || r.textContent.toLowerCase().includes(q))); n += !r.hidden; });
-  if (key === 'faq' && none) none.hidden = n > 0;
-}
-$$('.chips[data-for]').forEach(box => $$('button', box).forEach(b => b.onclick = () => filter(box, b.dataset.v)));
-if (words) words.oninput = () => filter($('.chips[data-for=faq]'), 'all');
-
-// links such as services.html#ortho open the right tab or filter
-function go(first) {
-  let page = document.body.dataset.page, sub = decodeURIComponent(location.hash.slice(1));
-  if (bundle) {
-    [page, sub = ''] = sub.split('-'); if (!document.getElementById('pg-' + page)) page = 'index';
-    $$('.page').forEach(p => p.hidden = p.id !== 'pg-' + page);
-    $$('#menu a').forEach(a => a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (!first || sub) scrollTo({ top: 0, behavior: 'instant' });
+// names that open their details: services by doctor, and questions
+const touch = matchMedia('(hover:none)').matches;
+const panel = document.createElement('div'); panel.className = 'ans'; panel.setAttribute('aria-live', 'polite');
+let open = null;
+function close() { if (!open) return; open.firstChild.setAttribute('aria-expanded', false); open = null; panel.remove(); }
+function details(nm) {
+  const was = open === nm, text = nm.lastChild.innerHTML, show = nm.closest('.pick') && nm.closest('.pick').querySelector('.show');
+  if (show && innerWidth > 900) { // beside the photo there is a fixed place for details
+    nm.closest('.pick').querySelectorAll('.nm>button').forEach(b => b.setAttribute('aria-expanded', b === nm.firstChild));
+    if (show.dataset.k !== nm.firstChild.textContent) { show.dataset.k = nm.firstChild.textContent; show.innerHTML = text; show.classList.remove('go'); void show.offsetWidth; show.classList.add('go'); }
+    return;
   }
-  if (page === 'services' && sub) { const b = document.getElementById('t-' + sub); if (b) tab(b); }
-  if (page === 'reviews' && sub === 'faqs' && bundle) document.getElementById('faqs').scrollIntoView();
-  if (page === 'surgeries' && sub) { const b = $('.chips[data-for=sg]'); if (b.querySelector('[data-v="' + CSS.escape(sub) + '"]')) filter(b, sub); }
+  close(); if (was) return;
+  const row = [...nm.parentNode.querySelectorAll('.nm:not([hidden])')].filter(x => Math.abs(x.offsetTop - nm.offsetTop) < 8).pop(); // opens under its own row
+  panel.innerHTML = text; row.after(panel); panel.classList.remove('go'); void panel.offsetWidth; panel.classList.add('go');
+  open = nm; nm.firstChild.setAttribute('aria-expanded', true); panel.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
+$$('.nm').forEach(nm => {
+  const b = nm.firstChild; let wait;
+  b.onclick = () => details(nm);
+  if (nm.closest('.pick') && !touch) { b.onmouseenter = () => { if (innerWidth > 900) wait = setTimeout(() => details(nm), 90); }; b.onmouseleave = () => clearTimeout(wait); }
+});
+let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; close(); } }); // phones resize when the address bar hides
+
+// question filter and search
+const words = $('#find'), none = $('#none');
+const center = b => { const r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
+function filter(v) {
+  const q = words.value.trim().toLowerCase(); let n = 0; close();
+  $$('.chips button').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-pressed', on); if (on) center(b); });
+  $$('[data-faq]').forEach(r => { r.hidden = !((v === 'all' || r.dataset.faq === v) && (!q || r.textContent.toLowerCase().includes(q))); n += !r.hidden; });
+  none.hidden = n > 0;
+}
+$$('.chips button').forEach(b => b.onclick = () => filter(b.dataset.v));
+if (words) words.oninput = () => filter('all');
+
+// the one-file preview shows one page at a time; links such as services.html#ortho scroll to their section
+function go(first) {
+  if (!bundle) return;
+  let [page, sub = ''] = decodeURIComponent(location.hash.slice(1)).split('-'); if (!document.getElementById('pg-' + page)) page = 'index';
+  $$('.page').forEach(p => p.hidden = p.id !== 'pg-' + page);
+  $$('#menu a').forEach(a => a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const el = sub && document.getElementById(sub);
+  if (el) el.scrollIntoView({ behavior: 'instant' }); else if (!first) scrollTo({ top: 0, behavior: 'instant' });
 }
 addEventListener('hashchange', () => go()); go(true);
 
@@ -103,15 +112,13 @@ if (hi && hi.showModal) {
 }
 
 if (calm || !('IntersectionObserver' in window)) return;
-// icons run only while they are on screen
-const seen = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('off', !x.isIntersecting)), { rootMargin: '80px' });
-$$('.cards li,.depts a,.fac li').forEach(e => seen.observe(e));
 // quiet slide when a block enters, going down or coming back up
 const slide = new IntersectionObserver(es => es.forEach(x => { const c = x.target.classList; if (x.isIntersecting) c.add('on'); else { c.remove('on'); x.target.style.setProperty('--s', x.boundingClientRect.top < 0 ? -1 : 1); } }));
 const wide = innerWidth > 700;
 const set = (q, f) => $$(q).forEach((el, i) => { const p = f(i); for (const k in p) el.style.setProperty('--' + k, p[k]); const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight) el.classList.add('on'); el.classList.add('mv'); slide.observe(el); });
 set('.hd', () => ({}));
-set('.cards:not(.tiles)>li,.depts a,.docs article,.reach>a,.fac li', i => ({ y: '26px', d: wide ? i % 4 * .06 + 's' : '0s' }));
+set('.cards>li,.depts a,.reach>a', i => ({ y: '26px', d: wide ? i % 4 * .06 + 's' : '0s' }));
+set('.prof aside', () => ({ x: '-28px' })); set('.role-in', () => ({ x: '28px' }));
 set('.ph', i => ({ x: i % 2 ? '24px' : '-24px' }));
 set('.two>*', i => ({ x: i % 2 ? '28px' : '-28px' }));
 

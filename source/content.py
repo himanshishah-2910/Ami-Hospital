@@ -5,8 +5,7 @@ WA = '918238692783'
 MAP = 'https://maps.google.com/maps?cid=1133643130659844202'
 RATING, COUNT, ASOF = '4.9', '527', ('December 2026', 'ડિસેમ્બર 2026')
 
-NAV = [('index', ('Home', 'હોમ')), ('about', ('About', 'અમારા વિશે')), ('services', ('Our services', 'અમારી સેવાઓ')), ('surgeries', ('Surgeries', 'સર્જરી')), ('doctors', ('Doctors', 'ડૉક્ટર્સ')),
-       ('gallery', ('Gallery', 'ગેલેરી')), ('reviews', ('Reviews and FAQs', 'રિવ્યૂ અને પ્રશ્નો')), ('contact', ('Contact', 'સંપર્ક'))]
+NAV = [('index', ('Home', 'હોમ')), ('services', ('Our services', 'અમારી સેવાઓ')), ('gallery', ('Gallery', 'ગેલેરી')), ('contact', ('Reviews and contact', 'રિવ્યૂ અને સંપર્ક'))]
 
 # type: O = OPD, S = operation, B = both
 DOCTORS = [
@@ -102,8 +101,6 @@ SURG = [
  ('ortho', ('Spine surgery', 'કરોડરજ્જુની સર્જરી'), ('Leg pain, numbness, weakness', 'પગમાં દુખાવો, ખાલી ચડવી, નબળાઈ'), ('Pressure on the nerve is released', 'નસ પરનું દબાણ દૂર કરવું'), ('Posture advice, guided movement', 'બેસવા-ઊઠવાની સલાહ, મદદથી હલનચલન')),
  ('dental', ('Dental implant', 'ડેન્ટલ ઇમ્પ્લાન્ટ'), ('Missing tooth, trouble chewing', 'પડી ગયેલો દાંત, ચાવવામાં તકલીફ'), ('A small post is placed in the jaw, then a tooth', 'જડબામાં નાનો સ્ક્રૂ, પછી દાંત'), ('Soft food, cleaning advice', 'નરમ ખોરાક, સફાઈની સલાહ')),
 ]
-SG = [('all', ('All', 'બધી')), ('lap', ('Laparoscopic', 'લેપ્રોસ્કોપિક')), ('uro', ('Uro', 'યુરો')), ('laser', ('Laser', 'લેસર')), ('ortho', ('Orthopedic', 'ઓર્થોપેડિક')), ('dental', ('Dental', 'ડેન્ટલ'))]
-
 FC = [('all', ('All', 'બધા')), ('gen', ('Visiting us', 'મુલાકાત')), ('sur', ('Surgery', 'સર્જરી')), ('ort', ('Orthopedic', 'ઓર્થોપેડિક')), ('den', ('Dental', 'ડેન્ટલ')), ('med', ('Medicine', 'મેડિસિન'))]
 FAQ = [
  ('gen', 'How do I book an appointment?', f'Send a WhatsApp message or call {SHOW}. Your time is confirmed when the hospital replies.', 'એપોઇન્ટમેન્ટ કેવી રીતે લેવી?', f'WhatsApp કરો અથવા {SHOW} પર ફોન કરો. હોસ્પિટલ જવાબ આપે ત્યારે તમારો સમય નક્કી થાય છે.'),
@@ -151,15 +148,17 @@ PH = [('building', 1448, 900, ('Ami Hospital, Waghodia Road', 'અમી હો�
       ('ward', 1360, 906, ('General ward', 'જનરલ વોર્ડ')), ('reception', 1050, 900, ('Reception', 'રિસેપ્શન')), ('dental', 656, 906, ('Dental room', 'ડેન્ટલ રૂમ'))]
 ADDR = ('Opp. Adarsh Hostel, near Ambe School, Bapod Jakat Naka, Waghodia Road, Vadodara, Gujarat 390019', 'આદર્શ હોસ્ટેલ સામે, અંબે સ્કૂલ પાસે, બાપોદ જકાત નાકા, વાઘોડિયા રોડ, વડોદરા, ગુજરાત 390019')
 
-VALUES = [
- ('symbols/health', ('Care before everything', 'સંભાળ સૌથી પહેલાં'), ('We treat the person, not only the report.', 'અમે ફક્ત રિપોર્ટની નહીં, વ્યક્તિની સારવાર કરીએ છીએ.')),
- ('symbols/medical-advice', ('Plain answers', 'સરળ ભાષામાં સમજ'), ('Your problem and your choices, explained in simple words.', 'તમારી તકલીફ અને વિકલ્પોની સરળ શબ્દોમાં સમજ.')),
- ('people/child-care', ('The family is included', 'પરિવારને સાથે રાખીએ'), ('The people at home should know what is happening too.', 'ઘરના લોકોને પણ ખબર હોવી જોઈએ કે શું થઈ રહ્યું છે.')),
- ('body/body', ('Dignity and privacy', 'સન્માન અને પ્રાઇવસી'), ('Sensitive problems are heard in private, without judgement.', 'અંગત તકલીફો ખાનગીમાં, સંકોચ વગર સાંભળવામાં આવે છે.')),
-]
 CASHLESS = [
  (('Message your policy details', 'પોલિસીની વિગત મોકલો'), ('Send a photo of your insurance card on WhatsApp.', 'ઇન્શ્યોરન્સ કાર્ડનો ફોટો WhatsApp પર મોકલો.')),
  (('We check your cover', 'અમે કવર તપાસીએ'), ('The hospital desk asks your insurer about approval.', 'હોસ્પિટલનો સ્ટાફ વીમા કંપની પાસે મંજૂરી અંગે પૂછપરછ કરે છે.')),
  (('Get admitted', 'દાખલ થાઓ'), ('Bring the card, an ID and your reports on the day.', 'તે દિવસે કાર્ડ, ઓળખપત્ર અને રિપોર્ટ સાથે લાવો.')),
  (('Settle only what is not covered', 'બાકીની રકમ જ ચૂકવો'), ('You pay for anything your policy leaves out.', 'પોલિસીમાં ન આવતો ખર્ચ જ તમારે ચૂકવવાનો રહે.')),
 ]
+
+# the moving line on Home: plain names people use, no medical terms
+STRIP = [('Ortho care', 'હાડકાંની સારવાર'), ('Dental services', 'દાંતની સારવાર'), ('Surgical care', 'સર્જરી'), ('Medicine and fever care', 'તાવ અને બીમારીની સારવાર'), ('Joint and knee care', 'સાંધા અને ઘૂંટણની સારવાર'), ('Laser treatment', 'લેસર સારવાર'),
+         ('Kidney stone care', 'પથરીની સારવાર'), ('Diabetes and BP care', 'ડાયાબિટીસ અને બીપીની સારવાર'), ('Accident care', 'અકસ્માતની સારવાર'), ('Children’s teeth', 'બાળકોના દાંત'), ('Cosmetic care', 'કોસ્મેટિક સારવાર'), ('24×7 emergency', '24×7 ઇમરજન્સી')]
+# which surgery details open under which service name
+SURG_OF = {'Hernia': ['Hernia (eTEP)'], 'Gall bladder stone': ['Gall bladder stone'], 'Appendix pain': ['Appendix'], 'Piles': ['Piles'], 'Fissure': ['Fissure'], 'Fistula': ['Fistula'],
+           'Fracture': ['Fracture fixation'], 'Spine surgery': ['Spine surgery'], 'Knee and hip replacement': ['Knee or hip replacement (TKR / THR)'], 'Arthroscopy': ['Arthroscopy'], 'Dental implant': ['Dental implant'],
+           'Kidney stone laser surgery': ['PCNL', 'RIRS'], 'Ureteric stone': ['URS'], 'Prostate surgery (TURP)': ['Prostate (TURP)']}

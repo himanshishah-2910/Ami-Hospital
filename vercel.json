@@ -1,1 +1,7 @@
-{ "redirects": [{ "source": "/faq.html", "destination": "/reviews.html#faqs", "permanent": false }] }
+{ "redirects": [
+  { "source": "/about.html", "destination": "/index.html#about", "permanent": false },
+  { "source": "/doctors.html", "destination": "/services.html", "permanent": false },
+  { "source": "/surgeries.html", "destination": "/services.html", "permanent": false },
+  { "source": "/reviews.html", "destination": "/contact.html", "permanent": false },
+  { "source": "/faq.html", "destination": "/contact.html#faqs", "permanent": false }
+] }
