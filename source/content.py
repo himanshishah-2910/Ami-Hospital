@@ -5,8 +5,8 @@ WA = '918238692783'
 MAP = 'https://maps.google.com/maps?cid=1133643130659844202'
 RATING, COUNT, ASOF = '4.9', '527', ('December 2026', 'ડિસેમ્બર 2026')
 
-NAV = [('index', ('Home', 'હોમ')), ('services', ('Our services', 'અમારી સેવાઓ')), ('surgeries', ('Surgeries', 'સર્જરી')), ('doctors', ('Doctors', 'ડૉક્ટર્સ')),
-       ('gallery', ('Gallery', 'ગેલેરી')), ('reviews', ('Reviews', 'રિવ્યૂ')), ('faq', ('FAQs', 'પ્રશ્નો')), ('contact', ('Contact', 'સંપર્ક'))]
+NAV = [('index', ('Home', 'હોમ')), ('about', ('About', 'અમારા વિશે')), ('services', ('Our services', 'અમારી સેવાઓ')), ('surgeries', ('Surgeries', 'સર્જરી')), ('doctors', ('Doctors', 'ડૉક્ટર્સ')),
+       ('gallery', ('Gallery', 'ગેલેરી')), ('reviews', ('Reviews and FAQs', 'રિવ્યૂ અને પ્રશ્નો')), ('contact', ('Contact', 'સંપર્ક'))]
 
 # type: O = OPD, S = operation, B = both
 DOCTORS = [
@@ -150,3 +150,16 @@ FAC = [('vehicles/ambulance', ('24×7 emergency', '24×7 ઇમરજન્સ�
 PH = [('building', 1448, 900, ('Ami Hospital, Waghodia Road', 'અમી હોસ્પિટલ, વાઘોડિયા રોડ')), ('waiting', 1448, 1086, ('Waiting area', 'વેઇટિંગ એરિયા')), ('ot', 1164, 840, ('Operation theatre', 'ઓપરેશન થિયેટર')), ('room', 1110, 906, ('Special room', 'સ્પેશિયલ રૂમ')),
       ('ward', 1360, 906, ('General ward', 'જનરલ વોર્ડ')), ('reception', 1050, 900, ('Reception', 'રિસેપ્શન')), ('dental', 656, 906, ('Dental room', 'ડેન્ટલ રૂમ'))]
 ADDR = ('Opp. Adarsh Hostel, near Ambe School, Bapod Jakat Naka, Waghodia Road, Vadodara, Gujarat 390019', 'આદર્શ હોસ્ટેલ સામે, અંબે સ્કૂલ પાસે, બાપોદ જકાત નાકા, વાઘોડિયા રોડ, વડોદરા, ગુજરાત 390019')
+
+VALUES = [
+ ('symbols/health', ('Care before everything', 'સંભાળ સૌથી પહેલાં'), ('We treat the person, not only the report.', 'અમે ફક્ત રિપોર્ટની નહીં, વ્યક્તિની સારવાર કરીએ છીએ.')),
+ ('symbols/medical-advice', ('Plain answers', 'સરળ ભાષામાં સમજ'), ('Your problem and your choices, explained in simple words.', 'તમારી તકલીફ અને વિકલ્પોની સરળ શબ્દોમાં સમજ.')),
+ ('people/child-care', ('The family is included', 'પરિવારને સાથે રાખીએ'), ('The people at home should know what is happening too.', 'ઘરના લોકોને પણ ખબર હોવી જોઈએ કે શું થઈ રહ્યું છે.')),
+ ('body/body', ('Dignity and privacy', 'સન્માન અને પ્રાઇવસી'), ('Sensitive problems are heard in private, without judgement.', 'અંગત તકલીફો ખાનગીમાં, સંકોચ વગર સાંભળવામાં આવે છે.')),
+]
+CASHLESS = [
+ (('Message your policy details', 'પોલિસીની વિગત મોકલો'), ('Send a photo of your insurance card on WhatsApp.', 'ઇન્શ્યોરન્સ કાર્ડનો ફોટો WhatsApp પર મોકલો.')),
+ (('We check your cover', 'અમે કવર તપાસીએ'), ('The hospital desk asks your insurer about approval.', 'હોસ્પિટલનો સ્ટાફ વીમા કંપની પાસે મંજૂરી અંગે પૂછપરછ કરે છે.')),
+ (('Get admitted', 'દાખલ થાઓ'), ('Bring the card, an ID and your reports on the day.', 'તે દિવસે કાર્ડ, ઓળખપત્ર અને રિપોર્ટ સાથે લાવો.')),
+ (('Settle only what is not covered', 'બાકીની રકમ જ ચૂકવો'), ('You pay for anything your policy leaves out.', 'પોલિસીમાં ન આવતો ખર્ચ જ તમારે ચૂકવવાનો રહે.')),
+]

@@ -50,6 +50,7 @@ function go(first) {
     if (!first || sub) scrollTo({ top: 0, behavior: 'instant' });
   }
   if (page === 'services' && sub) { const b = document.getElementById('t-' + sub); if (b) tab(b); }
+  if (page === 'reviews' && sub === 'faqs' && bundle) document.getElementById('faqs').scrollIntoView();
   if (page === 'surgeries' && sub) { const b = $('.chips[data-for=sg]'); if (b.querySelector('[data-v="' + CSS.escape(sub) + '"]')) filter(b, sub); }
 }
 addEventListener('hashchange', () => go()); go(true);
@@ -87,18 +88,27 @@ if (v && ph.length) {
   v.onkeydown = e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); };
 }
 
+// welcome message, once per visitor
+const hi = $('#hi');
+if (hi && hi.showModal) {
+  let met = false; try { met = localStorage.getItem('ami-hi'); } catch (e) {}
+  const bye = () => { hi.close(); try { localStorage.setItem('ami-hi', 1); } catch (e) {} };
+  hi.onclick = e => { if (e.target === hi || e.target.closest('a,button')) bye(); }; hi.oncancel = bye;
+  if (!met && document.body.dataset.page === 'index') setTimeout(() => { if (!document.querySelector('dialog[open]')) hi.showModal(); }, 3500);
+}
+
 if (calm || !('IntersectionObserver' in window)) return;
 // icons run only while they are on screen
 const seen = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('off', !x.isIntersecting)), { rootMargin: '80px' });
-$$('.tiles li,.care li,.depts a,.facts li,.fac li').forEach(e => seen.observe(e));
+$$('.cards li,.depts a,.stat li,.fac li').forEach(e => seen.observe(e));
 // quiet slide when a block enters, going down or coming back up
 const slide = new IntersectionObserver(es => es.forEach(x => { const c = x.target.classList; if (x.isIntersecting) c.add('on'); else { c.remove('on'); x.target.style.setProperty('--s', x.boundingClientRect.top < 0 ? -1 : 1); } }));
 const wide = innerWidth > 700;
 const set = (q, f) => $$(q).forEach((el, i) => { const p = f(i); for (const k in p) el.style.setProperty('--' + k, p[k]); const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight) el.classList.add('on'); el.classList.add('mv'); slide.observe(el); });
-set('.sec h2:not(.docs h2,.who h2),.score', () => ({ x: '-28px' }));
-set('.care li,.depts a,.docs article,.steps>li,.reach>a,.fac li', i => ({ y: '30px', d: wide ? i % 4 * .06 + 's' : '0s' }));
-set('.ph', i => ({ x: i % 2 ? '28px' : '-28px' }));
-set('.two>*', i => ({ x: i % 2 ? '32px' : '-32px' }));
+set('.hd', () => ({ y: '22px' }));
+set('.cards:not(.tiles)>li,.depts a,.docs article,.reach>a,.fac li', i => ({ y: '26px', d: wide ? i % 4 * .06 + 's' : '0s' }));
+set('.ph', i => ({ x: i % 2 ? '24px' : '-24px' }));
+set('.two>*', i => ({ x: i % 2 ? '28px' : '-28px' }));
 
 // mouse: a dot that leads and a ring that follows, taking the logo's corner shape over anything clickable
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
