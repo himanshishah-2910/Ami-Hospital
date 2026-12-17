@@ -12,6 +12,6 @@ Plain HTML, CSS and JavaScript, so it runs on GitHub Pages, Vercel or any hostin
 
 Do not edit the `.html` files by hand: `source/build.py` writes them again.
 
-`assets/img/stock-icu.jpg` is a representative image, labelled as such on the site.
+Doctor photos are `assets/img/dr-*.jpg`, 900 x 1080, on one shared plain background.
 
 Medical icons: [Health Icons](https://healthicons.org), public domain (CC0).

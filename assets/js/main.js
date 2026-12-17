@@ -6,6 +6,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, bundle = doc
 function lang(l, save) {
   root.lang = l; $('#l-en').setAttribute('aria-pressed', l === 'en'); $('#l-gu').setAttribute('aria-pressed', l === 'gu');
   const f = $('#find'); if (f) f.placeholder = f.dataset[l];
+  if (document.fonts) document.fonts.ready.then(ready);
   if (save) try { localStorage.setItem('ami-lang', l); } catch (e) {}
 }
 $('#l-en').onclick = () => lang('en', 1); $('#l-gu').onclick = () => lang('gu', 1); lang(root.lang === 'gu' ? 'gu' : 'en');
@@ -44,7 +45,16 @@ $$('.nm').forEach(nm => {
   b.onclick = () => details(nm);
   if (nm.closest('.pick') && !touch) { b.onmouseenter = () => { if (innerWidth > 900) wait = setTimeout(() => details(nm), 90); }; b.onmouseleave = () => clearTimeout(wait); }
 });
-let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; close(); } }); // phones resize when the address bar hides
+// beside the photo: start with the first service, and keep one height so nothing below moves
+function ready() {
+  if (innerWidth <= 900) return;
+  $$('.pick').forEach(p => {
+    const show = p.querySelector('.show'); if (!show.offsetWidth) return; show.style.minHeight = ''; const was = show.innerHTML; let h = 0;
+    $$('.dt', p).forEach(d => { show.innerHTML = d.innerHTML; h = Math.max(h, show.offsetHeight); });
+    show.innerHTML = was; show.style.minHeight = h + 'px'; if (!was) details($$('.grp .nm', p).find(n => n.querySelector('dl')) || p.querySelector('.nm'));
+  });
+}
+let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; close(); ready(); } }); // phones resize when the address bar hides
 
 // question filter and search
 const words = $('#find'), none = $('#none');
@@ -64,10 +74,10 @@ function go(first) {
   let [page, sub = ''] = decodeURIComponent(location.hash.slice(1)).split('-'); if (!document.getElementById('pg-' + page)) page = 'index';
   $$('.page').forEach(p => p.hidden = p.id !== 'pg-' + page);
   $$('#menu a').forEach(a => a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const el = sub && document.getElementById(sub);
+  ready(); const el = sub && document.getElementById(sub);
   if (el) el.scrollIntoView({ behavior: 'instant' }); else if (!first) scrollTo({ top: 0, behavior: 'instant' });
 }
-addEventListener('hashchange', () => go()); go(true);
+addEventListener('hashchange', () => go()); go(true); if (!bundle) ready();
 
 // "OPD open now", in hospital time
 function status() {

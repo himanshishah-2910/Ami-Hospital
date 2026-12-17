@@ -7,81 +7,154 @@ RATING, COUNT, ASOF = '4.9', '527', ('December 2026', 'ડિસેમ્બર 
 
 NAV = [('index', ('Home', 'હોમ')), ('services', ('Our services', 'અમારી સેવાઓ')), ('gallery', ('Gallery', 'ગેલેરી')), ('contact', ('Reviews and contact', 'રિવ્યૂ અને સંપર્ક'))]
 
-# type: O = OPD, S = operation, B = both
+# HI: groups shown in the highlighted colour
+HI = {'Endoscopy', 'Cosmetic surgery'}
+# Each doctor: main = highlighted groups of treatment, probs = everyday problems seen in OPD.
+# An item is (name, one line about it). Names listed in SURG_OF also open the surgery details.
 DOCTORS = [
- dict(id='ketul', tab='surgery', icon='specialties/general-surgery', name=('Dr. Ketul Shah', 'ડૉ. કેતુલ શાહ'), role=('General Surgeon', 'જનરલ સર્જન'), dept=('General surgery', 'જનરલ સર્જરી'), opd=[(660, 810), (1110, 1200)],
-  intro=('For lumps, hernia, piles, stones in the gall bladder, appendix pain and wounds. Not every visit ends in an operation.', 'ગાંઠ, હર્નિયા, હરસ, પિત્તાશયની પથરી, એપેન્ડિક્સનો દુખાવો અને ઘા માટે. દરેક મુલાકાતમાં ઓપરેશન જરૂરી નથી હોતું.'),
-  items=[
-  ('body/body', 'S', ('Hernia', 'હર્નિયા (સારણગાંઠ)'), ('A bulge in the groin or belly that grows when you cough or stand. eTEP surgery.', 'ખાંસી ખાતાં કે ઊભા રહેતાં વધતો જાંઘ કે પેટનો ઉપસેલો ભાગ. eTEP સર્જરી.')),
-  ('body/gallbladder', 'S', ('Gall bladder stone', 'પિત્તાશયની પથરી'), ('Pain in the upper right belly, often after oily food.', 'પેટના ઉપરના જમણા ભાગમાં દુખાવો, ખાસ કરીને તેલવાળું ખાધા પછી.')),
-  ('conditions/intestinal-pain', 'S', ('Appendix pain', 'એપેન્ડિક્સનો દુખાવો'), ('Pain that settles low on the right side. Come the same day.', 'પેટમાં જમણી બાજુ નીચે થતો દુખાવો. તે જ દિવસે બતાવો.')),
-  ('body/blood-drop', 'B', ('Piles', 'હરસ (પાઇલ્સ)'), ('Bleeding, itching or a lump while passing stool. Medicine or laser.', 'મળ સાથે લોહી, ખંજવાળ કે મસા. દવા અથવા લેસર સારવાર.')),
-  ('conditions/constipation', 'B', ('Fissure', 'ફિશર (ચીરા)'), ('Sharp, burning pain during and after passing stool.', 'મળ ત્યાગ વખતે અને પછી તીવ્ર બળતરા અને દુખાવો.')),
-  ('body/tissue', 'S', ('Fistula', 'ભગંદર (ફિસ્ટુલા)'), ('Pus or a wet spot near the anus that keeps coming back.', 'ગુદા પાસે વારંવાર પરુ કે ભીનાશ થવી.')),
-  ('body/tumour', 'B', ('Lumps and cysts', 'ગાંઠ અને રસોળી'), ('Any new lump under the skin should be checked, even if painless.', 'ચામડી નીચેની નવી ગાંઠ દુખતી ન હોય તો પણ તપાસ કરાવો.')),
-  ('symbols/skin-layers', 'S', ('Abscess and boils', 'ગૂમડાં અને પરુ'), ('Painful, hot swelling with pus that may need draining.', 'પરુ ભરેલો દુખતો સોજો, જેને ખોલીને સાફ કરવો પડે.')),
-  ('devices/stitches', 'B', ('Cuts, wounds and stitches', 'ઘા અને ટાંકા'), ('Cleaning, stitches and regular dressing.', 'ઘા સાફ કરવો, ટાંકા અને નિયમિત ડ્રેસિંગ.')),
-  ('body/foot', 'B', ('Diabetic foot', 'ડાયાબિટીક ફૂટ'), ('Early care for a foot wound that is slow to heal.', 'પગનો ઘા રુઝાવામાં વાર લાગે તો વહેલી સારવાર.')),
-  ('body/breast', 'O', ('Breast lump check', 'સ્તનની ગાંઠની તપાસ'), ('Examination and advice on the next test, in privacy.', 'પ્રાઇવસી સાથે તપાસ અને આગળના ટેસ્ટ અંગે સલાહ.')),
-  ('symbols/medical-search', 'S', ('Hydrocele', 'હાઇડ્રોસીલ (વધરાવળ)'), ('Swelling around the testicle, usually painless.', 'વૃષણની આસપાસ થતો સોજો, મોટે ભાગે દુખાવા વગર.')),
-  ]),
- dict(id='setul', tab='ortho', icon='specialties/orthopaedics', name=('Dr. Setul Shah', 'ડૉ. સેતુલ શાહ'), role=('Orthopedic Surgeon', 'ઓર્થોપેડિક સર્જન'), dept=('Orthopedics', 'ઓર્થોપેડિક'), opd=[(750, 840), (1170, 1260)],
+ dict(id='ketul', tab='surgery', name=('Dr. Ketul Shah', 'ડૉ. કેતુલ શાહ'), role=('General Surgeon', 'જનરલ સર્જન'), dept=('General surgery', 'જનરલ સર્જરી'), opd=[(660, 810), (1110, 1200)],
+  short=('Laparoscopic, laser and kidney stone surgery, endoscopy', 'લેપ્રોસ્કોપિક, લેસર અને પથરીની સર્જરી, એન્ડોસ્કોપી'),
+  intro=('Complete surgical care in one place: the check-up, the reports, the operation and the dressing afterwards. Not every visit ends in an operation.', 'તપાસ, રિપોર્ટ, ઓપરેશન અને પછીનું ડ્રેસિંગ, સર્જરીની પૂરી સારવાર એક જ જગ્યાએ. દરેક મુલાકાતમાં ઓપરેશન જરૂરી નથી હોતું.'),
+  main=[
+   (('Laparoscopic surgery', 'લેપ્રોસ્કોપિક સર્જરી'), [
+    (('Hernia', 'હર્નિયા (સારણગાંઠ)'), ('A bulge in the groin or belly that grows when you cough or stand. eTEP surgery.', 'ખાંસી ખાતાં કે ઊભા રહેતાં વધતો જાંઘ કે પેટનો ઉપસેલો ભાગ. eTEP સર્જરી.')),
+    (('Gall bladder stone', 'પિત્તાશયની પથરી'), ('Pain in the upper right belly, often after oily food.', 'પેટના ઉપરના જમણા ભાગમાં દુખાવો, ખાસ કરીને તેલવાળું ખાધા પછી.')),
+    (('Appendix', 'એપેન્ડિક્સ'), ('Pain that settles low on the right side. Come the same day.', 'પેટમાં જમણી બાજુ નીચે થતો દુખાવો. તે જ દિવસે બતાવો.'))]),
+   (('Laser surgery', 'લેસર સર્જરી'), [
+    (('Piles', 'હરસ (પાઇલ્સ)'), ('Bleeding, itching or a lump while passing stool. Medicine or laser.', 'મળ સાથે લોહી, ખંજવાળ કે મસા. દવા અથવા લેસર સારવાર.')),
+    (('Fissure', 'ફિશર (ચીરા)'), ('Sharp, burning pain during and after passing stool.', 'મળ ત્યાગ વખતે અને પછી તીવ્ર બળતરા અને દુખાવો.')),
+    (('Fistula', 'ભગંદર (ફિસ્ટુલા)'), ('Pus or a wet spot near the anus that keeps coming back.', 'ગુદા પાસે વારંવાર પરુ કે ભીનાશ થવી.'))]),
+   (('Kidney stone and prostate', 'કિડનીની પથરી અને પ્રોસ્ટેટ'), [
+    (('Kidney stone laser (RIRS)', 'કિડનીની પથરીની લેસર સર્જરી (RIRS)'), ('Laser breaks the stone inside the kidney, with no cut on the body.', 'શરીર પર કાપા વગર, કિડનીની અંદર લેસરથી પથરી તોડાય છે.')),
+    (('Large kidney stone (PCNL)', 'કિડનીની મોટી પથરી (PCNL)'), ('For bigger stones, through one small opening in the back.', 'મોટી પથરી માટે, પીઠમાં એક નાના કાણા દ્વારા.')),
+    (('Ureteric stone laser (URS)', 'મૂત્રનળીની પથરીની લેસર સર્જરી (URS)'), ('The stone is reached through the urinary passage, with no cut on the body.', 'શરીર પર કાપા વગર, પેશાબના માર્ગે પથરી સુધી પહોંચાય છે.')),
+    (('Prostate surgery (TURP)', 'પ્રોસ્ટેટ સર્જરી (TURP)'), ('For weak flow and getting up often at night.', 'પેશાબની ધાર ધીમી હોય કે રાત્રે વારંવાર ઊઠવું પડે ત્યારે.'))]),
+   (('Endoscopy', 'એન્ડોસ્કોપી'), [
+    (('Upper GI endoscopy', 'અપર GI એન્ડોસ્કોપી'), ('A camera test of the food pipe and stomach, for acidity, pain or trouble swallowing.', 'અન્નનળી અને હોજરીની કેમેરા તપાસ. એસિડિટી, દુખાવો કે ગળવામાં તકલીફ માટે.')),
+    (('Lower GI endoscopy (colonoscopy)', 'લોઅર GI એન્ડોસ્કોપી (કોલોનોસ્કોપી)'), ('A camera test of the large intestine, for bleeding or a lasting change in bowel habits.', 'મોટા આંતરડાની કેમેરા તપાસ. લોહી પડવું કે મળની આદતમાં લાંબા સમયથી ફેરફાર માટે.'))]),
+  ],
+  probs=[
+   (('Stomach pain', 'પેટનો દુખાવો'), ('Sudden, severe or repeated pain should be examined.', 'અચાનક, સખત કે વારંવાર થતા દુખાવાની તપાસ કરાવો.')),
+   (('Lumps and cysts', 'ગાંઠ અને રસોળી'), ('Any new lump under the skin should be checked, even if painless.', 'ચામડી નીચેની નવી ગાંઠ દુખતી ન હોય તો પણ તપાસ કરાવો.')),
+   (('Abscess and boils', 'ગૂમડાં અને પરુ'), ('Painful, hot swelling with pus that may need draining.', 'પરુ ભરેલો દુખતો સોજો, જેને ખોલીને સાફ કરવો પડે.')),
+   (('Cuts, wounds and stitches', 'ઘા અને ટાંકા'), ('Cleaning, stitches and regular dressing.', 'ઘા સાફ કરવો, ટાંકા અને નિયમિત ડ્રેસિંગ.')),
+   (('Burns', 'દાઝવું'), ('Cool the burn with running water and come for dressing.', 'દાઝેલા ભાગ પર વહેતું પાણી નાખો અને ડ્રેસિંગ માટે આવો.')),
+   (('Diabetic foot', 'ડાયાબિટીક ફૂટ'), ('Early care for a foot wound that is slow to heal.', 'પગનો ઘા રુઝાવામાં વાર લાગે તો વહેલી સારવાર.')),
+   (('Breast lump check', 'સ્તનની ગાંઠની તપાસ'), ('Examination and advice on the next test, in privacy.', 'પ્રાઇવસી સાથે તપાસ અને આગળના ટેસ્ટ અંગે સલાહ.')),
+   (('Hydrocele', 'હાઇડ્રોસીલ (વધરાવળ)'), ('Swelling around the testicle, usually painless.', 'વૃષણની આસપાસ થતો સોજો, મોટે ભાગે દુખાવા વગર.')),
+   (('Burning or blocked urine', 'પેશાબમાં બળતરા કે અટકવું'), ('Common with infection, stones or the prostate. If no urine passes, come at once.', 'ચેપ, પથરી કે પ્રોસ્ટેટમાં થાય. પેશાબ બિલકુલ ન થાય તો તરત આવો.')),
+   (('Constipation with bleeding', 'કબજિયાત સાથે લોહી'), ('Do not assume it is piles. Get it checked.', 'હરસ જ છે એમ ન માનો, તપાસ કરાવો.')),
+   (('Corns and ingrown nail', 'કણી અને અંદર વધતો નખ'), ('Small procedures that make walking comfortable again.', 'નાની સારવારથી ચાલવામાં રાહત.')),
+   (('Swelling in the neck', 'ગળામાં સોજો'), ('Can be a gland or the thyroid. An examination shows which.', 'ગાંઠ કે થાઇરોઇડ હોઈ શકે. તપાસથી ખબર પડે.'))]),
+ dict(id='setul', tab='ortho', name=('Dr. Setul Shah', 'ડૉ. સેતુલ શાહ'), role=('Orthopedic Surgeon', 'ઓર્થોપેડિક સર્જન'), dept=('Orthopedics', 'ઓર્થોપેડિક'), opd=[(750, 840), (1170, 1260)],
+  short=('Fracture, knee and hip replacement, arthroscopy, spine', 'ફ્રેક્ચર, ઘૂંટણ અને થાપાનો સાંધો, આર્થ્રોસ્કોપી, કરોડરજ્જુ'),
   intro=('For bones, joints, muscles and the spine, from a fresh fracture to knee pain that has troubled you for years.', 'હાડકાં, સાંધા, સ્નાયુ અને કરોડરજ્જુ માટે, તાજા ફ્રેક્ચરથી લઈને વર્ષોથી થતા ઘૂંટણના દુખાવા સુધી.'),
-  items=[
-  ('body/bone', 'B', ('Fracture', 'ફ્રેક્ચર'), ('Plaster or surgery, depending on the break.', 'તૂટેલા હાડકાની સ્થિતિ પ્રમાણે પ્લાસ્ટર અથવા સર્જરી.')),
-  ('people/traumatism', 'B', ('Accident and trauma', 'અકસ્માત અને ઇજા'), ('Injury care at any hour through emergency.', 'ઇમરજન્સી દ્વારા કોઈ પણ સમયે ઇજાની સારવાર.')),
-  ('body/leg', 'O', ('Knee pain', 'ઘૂંટણનો દુખાવો'), ('Pain on stairs, swelling or a knee that locks.', 'દાદર ચઢતાં દુખાવો, સોજો કે ઘૂંટણ જકડાઈ જવું.')),
-  ('body/joints', 'O', ('Arthritis', 'સંધિવા (આર્થરાઇટિસ)'), ('Stiff, aching joints, often worse in the morning.', 'સાંધા જકડાવા અને દુખવા, સવારે વધારે તકલીફ.')),
-  ('conditions/back-pain', 'O', ('Back pain', 'કમરનો દુખાવો'), ('Pain from lifting, long sitting or a slipped disc.', 'વજન ઊંચકવાથી, લાંબું બેસવાથી કે ગાદી ખસવાથી થતો દુખાવો.')),
-  ('body/spine', 'S', ('Spine surgery', 'કરોડરજ્જુની સર્જરી'), ('For nerve pressure that medicine has not settled.', 'દવાથી રાહત ન મળે તેવા નસના દબાણ માટે.')),
-  ('body/arm', 'O', ('Shoulder and neck pain', 'ખભા અને ગરદનનો દુખાવો'), ('Frozen shoulder, stiff neck or pain going down the arm.', 'ખભો જકડાવો, ગરદન અકડાવી કે હાથ સુધી જતો દુખાવો.')),
-  ('people/exercise-yoga', 'B', ('Sports and ligament injury', 'રમતની અને લિગામેન્ટની ઇજા'), ('Twists, sprains and torn ligaments.', 'મચકોડ અને લિગામેન્ટ ફાટવાની ઇજા.')),
-  ('body/bone-long', 'S', ('Knee and hip replacement', 'ઘૂંટણ અને થાપાનો સાંધો બદલવો'), ('TKR and THR for badly worn joints.', 'ખૂબ ઘસાઈ ગયેલા સાંધા માટે TKR અને THR.')),
-  ('symbols/magnifying-glass', 'S', ('Arthroscopy', 'આર્થ્રોસ્કોપી'), ('Keyhole surgery to see and treat inside a joint.', 'દૂરબીનથી સાંધાની અંદર જોઈને સારવાર.')),
-  ('devices/cast', 'O', ('Plaster and splint', 'પ્લાસ્ટર અને પાટો'), ('Fitting, checking and removal.', 'પ્લાસ્ટર લગાવવું, તપાસવું અને કાઢવું.')),
-  ('body/skeleton', 'O', ('Weak bones', 'નબળાં હાડકાં'), ('Osteoporosis check and advice, mainly after 50.', 'ખાસ કરીને 50 વર્ષ પછી ઓસ્ટિયોપોરોસિસની તપાસ અને સલાહ.')),
-  ]),
- dict(id='priyal', tab='dental', icon='body/tooth', name=('Dr. Priyal Shah', 'ડૉ. પ્રિયલ શાહ'), role=('Dental Surgeon', 'ડેન્ટલ સર્જન'), dept=('Dental', 'ડેન્ટલ'), opd=[(660, 720), (1080, 1140)],
-  intro=('For toothache, gums, missing teeth and regular check-ups, for children and adults.', 'દાંતનો દુખાવો, પેઢાં, પડી ગયેલા દાંત અને નિયમિત તપાસ માટે, બાળકો અને મોટાઓ માટે.'),
-  items=[
-  ('devices/odontology', 'O', ('Root canal', 'રૂટ કેનાલ'), ('Saves a tooth with deep decay or infection.', 'ઊંડો સડો કે ચેપ લાગેલા દાંતને બચાવે છે.')),
-  ('devices/odontology-implant', 'S', ('Dental implant', 'ડેન્ટલ ઇમ્પ્લાન્ટ'), ('A fixed replacement for a missing tooth.', 'પડી ગયેલા દાંતની જગ્યાએ ફિક્સ દાંત.')),
-  ('body/tooth', 'O', ('Filling', 'દાંતમાં સિમેન્ટ / ફિલિંગ'), ('Stops a small cavity before it reaches the nerve.', 'નાનો સડો નસ સુધી પહોંચે તે પહેલાં અટકાવે છે.')),
-  ('devices/dental-hygiene', 'O', ('Teeth cleaning', 'દાંતની સફાઈ'), ('Removes tartar that brushing cannot.', 'બ્રશથી ન નીકળતી છારી દૂર કરે છે.')),
-  ('specialties/maxillofacial', 'S', ('Tooth and wisdom tooth removal', 'દાંત અને ડહાપણની દાઢ કાઢવી'), ('When a tooth cannot be saved or has no room.', 'દાંત બચાવી ન શકાય કે જગ્યા ન હોય ત્યારે.')),
-  ('body/mouth', 'O', ('Bleeding gums', 'પેઢાંમાંથી લોહી'), ('Swollen gums, bad breath or loose teeth.', 'પેઢાં સૂજવાં, મોઢામાંથી વાસ કે દાંત હલવા.')),
-  ('symbols/award-ribbon', 'O', ('Crowns and bridges', 'કેપ અને બ્રિજ'), ('Covers a weak tooth or fills a gap.', 'નબળા દાંત પર કેપ અથવા ખાલી જગ્યા ભરવી.')),
-  ('people/old-man', 'O', ('Dentures', 'ચોકઠું (ડેન્ચર)'), ('Removable teeth for chewing and speech.', 'ચાવવા અને બોલવા માટે કાઢી શકાય તેવા દાંત.')),
-  ('people/child-care', 'O', ('Children’s teeth', 'બાળકોના દાંત'), ('First check-up, cavities and brushing habits.', 'પહેલી તપાસ, સડો અને બ્રશ કરવાની ટેવ.')),
-  ('symbols/magic-wand', 'O', ('Stains and whitening advice', 'ડાઘ અને દાંત સફેદ કરવાની સલાહ'), ('What will and will not work for your teeth.', 'તમારા દાંત માટે શું કામ કરશે અને શું નહીં.')),
-  ]),
- dict(id='kaushal', tab='medicine', icon='devices/stethoscope', name=('Dr. Kaushal Patel', 'ડૉ. કૌશલ પટેલ'), role=('M.D. Medicine', 'એમ.ડી. મેડિસિન'), dept=('Medicine', 'મેડિસિન'), opd=[(840, 900), (1110, 1200)],
-  intro=('For fever, sugar, blood pressure and other illness that is treated with medicine and regular follow-up.', 'તાવ, સુગર, બ્લડ પ્રેશર અને દવા તથા નિયમિત તપાસથી મટતી બીમારીઓ માટે.'),
-  items=[
-  ('devices/diabetes-measure', 'O', ('Diabetes', 'ડાયાબિટીસ'), ('Sugar control, medicines and diet advice.', 'સુગર નિયંત્રણ, દવા અને ખોરાકની સલાહ.')),
-  ('devices/blood-pressure', 'O', ('High BP', 'હાઈ બીપી'), ('Often has no symptoms, so regular checks matter.', 'ઘણી વાર લક્ષણ નથી હોતાં, તેથી નિયમિત માપવું જરૂરી છે.')),
-  ('body/thyroid', 'O', ('Thyroid', 'થાઇરોઇડ'), ('Tiredness, weight change or a swelling in the neck.', 'થાક, વજનમાં ફેરફાર કે ગળામાં સોજો.')),
-  ('body/heart-organ', 'O', ('Heart disease', 'હૃદયરોગ'), ('Assessment and medicines. Chest pain is an emergency.', 'તપાસ અને દવા. છાતીનો દુખાવો ઇમરજન્સી છે.')),
-  ('devices/thermometer-digital', 'O', ('Fever', 'તાવ'), ('A fever above two days should be checked.', 'બે દિવસથી વધુ તાવ રહે તો તપાસ કરાવો.')),
-  ('body/intestine', 'O', ('Typhoid', 'ટાઇફોઇડ'), ('Long fever with weakness and stomach upset.', 'લાંબો તાવ, નબળાઈ અને પેટની તકલીફ.')),
-  ('conditions/chills-fever', 'O', ('Malaria and dengue', 'મેલેરિયા અને ડેન્ગ્યુ'), ('Testing, treatment and admission if needed.', 'તપાસ, સારવાર અને જરૂર પડે તો દાખલ કરવાની સગવડ.')),
-  ('body/lungs', 'O', ('Cough and breathing trouble', 'ઉધરસ અને શ્વાસની તકલીફ'), ('Asthma, chest infection and long cough.', 'દમ, છાતીનો ચેપ અને લાંબી ઉધરસ.')),
-  ('body/stomach', 'O', ('Acidity and stomach upset', 'એસિડિટી અને પેટની તકલીફ'), ('Burning, gas, loose motion or vomiting.', 'બળતરા, ગેસ, ઝાડા કે ઊલટી.')),
-  ('conditions/headache', 'O', ('Headache and giddiness', 'માથાનો દુખાવો અને ચક્કર'), ('Finding the cause before treating the pain.', 'દુખાવાની સારવાર પહેલાં કારણ શોધવું.')),
-  ('body/blood-cells', 'O', ('Weakness and low haemoglobin', 'નબળાઈ અને ઓછું હિમોગ્લોબિન'), ('Blood test and treatment of the cause.', 'લોહીની તપાસ અને કારણ પ્રમાણે સારવાર.')),
-  ('symbols/i-note_action', 'O', ('Health check-up', 'હેલ્થ ચેક-અપ'), ('Routine review of BP, sugar and reports.', 'બીપી, સુગર અને રિપોર્ટની નિયમિત તપાસ.')),
-  ]),
+  main=[
+   (('Trauma and fracture', 'ટ્રોમા અને ફ્રેક્ચર'), [
+    (('Fracture', 'ફ્રેક્ચર'), ('Plaster or surgery, depending on the break.', 'તૂટેલા હાડકાની સ્થિતિ પ્રમાણે પ્લાસ્ટર અથવા સર્જરી.')),
+    (('Accident injuries', 'અકસ્માતની ઇજા'), ('Injury care at any hour through emergency.', 'ઇમરજન્સી દ્વારા કોઈ પણ સમયે ઇજાની સારવાર.'))]),
+   (('Joint replacement', 'સાંધો બદલવો'), [
+    (('Knee replacement (TKR)', 'ઘૂંટણનો સાંધો બદલવો (TKR)'), ('For a badly worn knee that hurts even at rest.', 'બેઠાં પણ દુખતા, ખૂબ ઘસાયેલા ઘૂંટણ માટે.')),
+    (('Hip replacement (THR)', 'થાપાનો સાંધો બદલવો (THR)'), ('For a worn or broken hip joint.', 'ઘસાયેલા કે તૂટેલા થાપાના સાંધા માટે.'))]),
+   (('Arthroscopy', 'આર્થ્રોસ્કોપી'), [
+    (('Keyhole joint surgery', 'દૂરબીનથી સાંધાની સર્જરી'), ('A camera is used to see and treat inside the joint.', 'કેમેરાથી સાંધાની અંદર જોઈને સારવાર.')),
+    (('Ligament and sports injury', 'લિગામેન્ટ અને રમતની ઇજા'), ('Twists, sprains and torn ligaments.', 'મચકોડ અને લિગામેન્ટ ફાટવાની ઇજા.'))]),
+   (('Spine', 'કરોડરજ્જુ'), [
+    (('Spine surgery', 'કરોડરજ્જુની સર્જરી'), ('For nerve pressure that medicine has not settled.', 'દવાથી રાહત ન મળે તેવા નસના દબાણ માટે.')),
+    (('Slipped disc and sciatica', 'ગાદી ખસવી અને સાયટિકા'), ('Back pain that runs down the leg, with tingling or numbness.', 'કમરથી પગ સુધી જતો દુખાવો, ઝણઝણાટી કે ખાલી ચડવી.'))]),
+  ],
+  probs=[
+   (('Knee pain', 'ઘૂંટણનો દુખાવો'), ('Pain on stairs, swelling or a knee that locks.', 'દાદર ચઢતાં દુખાવો, સોજો કે ઘૂંટણ જકડાઈ જવું.')),
+   (('Arthritis', 'સંધિવા (આર્થરાઇટિસ)'), ('Stiff, aching joints, often worse in the morning.', 'સાંધા જકડાવા અને દુખવા, સવારે વધારે તકલીફ.')),
+   (('Back pain', 'કમરનો દુખાવો'), ('Pain from lifting, long sitting or a strained muscle.', 'વજન ઊંચકવાથી, લાંબું બેસવાથી કે સ્નાયુ ખેંચાવાથી થતો દુખાવો.')),
+   (('Neck pain', 'ગરદનનો દુખાવો'), ('Stiff neck, or pain going down the arm.', 'ગરદન અકડાવી કે હાથ સુધી જતો દુખાવો.')),
+   (('Frozen shoulder', 'ખભો જકડાવો'), ('A painful shoulder that will not lift fully.', 'ખભો દુખે અને પૂરો ઊંચો ન થાય.')),
+   (('Dislocation', 'સાંધો ઊતરી જવો'), ('Do not pull it yourself. Come to emergency.', 'જાતે ખેંચશો નહીં. ઇમરજન્સીમાં આવો.')),
+   (('Heel pain', 'એડીનો દુખાવો'), ('Often worst with the first steps in the morning.', 'સવારે પહેલાં ડગલાં ભરતાં સૌથી વધુ દુખાવો.')),
+   (('Uric acid and gout', 'યુરિક એસિડ અને ગાઉટ'), ('Sudden pain and swelling, often in the big toe.', 'અચાનક દુખાવો અને સોજો, ઘણી વાર પગના અંગૂઠામાં.')),
+   (('Tennis elbow', 'કોણીનો દુખાવો'), ('Elbow pain when gripping or lifting.', 'પકડતાં કે ઊંચકતાં કોણીમાં દુખાવો.')),
+   (('Numb or tingling hand', 'હાથમાં ખાલી ચડવી'), ('A nerve may be pressed at the wrist or neck.', 'કાંડા કે ગરદન પાસે નસ દબાતી હોઈ શકે.')),
+   (('Weak bones', 'નબળાં હાડકાં'), ('Osteoporosis check and advice, mainly after 50.', 'ખાસ કરીને 50 વર્ષ પછી ઓસ્ટિયોપોરોસિસની તપાસ અને સલાહ.')),
+   (('Plaster and splint', 'પ્લાસ્ટર અને પાટો'), ('Fitting, checking and removal.', 'પ્લાસ્ટર લગાવવું, તપાસવું અને કાઢવું.'))]),
+ dict(id='priyal', tab='dental', name=('Dr. Priyal Shah', 'ડૉ. પ્રિયલ શાહ'), role=('Dental Surgeon, cosmetic care', 'ડેન્ટલ સર્જન, કોસ્મેટિક સારવાર'), dept=('Dental and cosmetic', 'ડેન્ટલ અને કોસ્મેટિક'), opd=[(660, 720), (1080, 1140)],
+  short=('Root canal, implant, cosmetic surgery', 'રૂટ કેનાલ, ઇમ્પ્લાન્ટ, કોસ્મેટિક સર્જરી'),
+  intro=('For toothache, gums, missing teeth and regular check-ups, for children and adults. Cosmetic surgery is available in the same department.', 'દાંતનો દુખાવો, પેઢાં, પડી ગયેલા દાંત અને નિયમિત તપાસ માટે, બાળકો અને મોટાઓ માટે. કોસ્મેટિક સર્જરી પણ આ જ વિભાગમાં ઉપલબ્ધ છે.'),
+  main=[
+   (('Cosmetic surgery', 'કોસ્મેટિક સર્જરી'), [
+    (('Cosmetic consultation', 'કોસ્મેટિક કન્સલ્ટેશન'), ('A private talk about what you want to change and what is suitable for you.', 'તમે શું બદલવા માંગો છો અને તમારા માટે શું યોગ્ય છે તે અંગે ખાનગીમાં વાત.')),
+    (('Smile and teeth whitening', 'સ્માઇલ અને દાંત સફેદ કરવા'), ('What will and will not work for your teeth.', 'તમારા દાંત માટે શું કામ કરશે અને શું નહીં.'))]),
+   (('Saving a tooth', 'દાંત બચાવવો'), [
+    (('Root canal', 'રૂટ કેનાલ'), ('Saves a tooth with deep decay or infection.', 'ઊંડો સડો કે ચેપ લાગેલા દાંતને બચાવે છે.')),
+    (('Filling', 'દાંતમાં સિમેન્ટ / ફિલિંગ'), ('Stops a small cavity before it reaches the nerve.', 'નાનો સડો નસ સુધી પહોંચે તે પહેલાં અટકાવે છે.')),
+    (('Crown', 'કેપ'), ('Covers and protects a weak tooth.', 'નબળા દાંતને ઢાંકીને સુરક્ષિત રાખે છે.'))]),
+   (('Missing teeth', 'પડી ગયેલા દાંત'), [
+    (('Dental implant', 'ડેન્ટલ ઇમ્પ્લાન્ટ'), ('A fixed replacement for a missing tooth.', 'પડી ગયેલા દાંતની જગ્યાએ ફિક્સ દાંત.')),
+    (('Bridge', 'બ્રિજ'), ('Fills a gap with support from the teeth beside it.', 'બાજુના દાંતના ટેકાથી ખાલી જગ્યા ભરે છે.')),
+    (('Dentures', 'ચોકઠું (ડેન્ચર)'), ('Removable teeth for chewing and speech.', 'ચાવવા અને બોલવા માટે કાઢી શકાય તેવા દાંત.'))]),
+   (('Tooth removal', 'દાંત કાઢવો'), [
+    (('Wisdom tooth', 'ડહાપણની દાઢ'), ('Removed when it has no room or keeps hurting.', 'જગ્યા ન હોય કે વારંવાર દુખે ત્યારે કાઢવામાં આવે છે.')),
+    (('Damaged tooth', 'બગડેલો દાંત'), ('When a tooth cannot be saved.', 'દાંત બચાવી ન શકાય ત્યારે.'))]),
+  ],
+  probs=[
+   (('Toothache', 'દાંતનો દુખાવો'), ('Pain with chewing, or at night, needs an early check.', 'ચાવતાં કે રાત્રે દુખાવો થાય તો વહેલી તપાસ કરાવો.')),
+   (('Sensitive teeth', 'ઠંડું-ગરમ લાગવું'), ('Sharp pain with cold, hot or sweet food.', 'ઠંડું, ગરમ કે ગળ્યું ખાતાં કળતર.')),
+   (('Bleeding gums', 'પેઢાંમાંથી લોહી'), ('Swollen gums or loose teeth.', 'પેઢાં સૂજવાં કે દાંત હલવા.')),
+   (('Teeth cleaning', 'દાંતની સફાઈ'), ('Removes tartar that brushing cannot.', 'બ્રશથી ન નીકળતી છારી દૂર કરે છે.')),
+   (('Bad breath', 'મોઢામાંથી વાસ'), ('Often comes from gums or a hidden cavity.', 'ઘણી વાર પેઢાં કે છૂપા સડાને કારણે હોય છે.')),
+   (('Broken tooth', 'તૂટેલો દાંત'), ('Keep the piece in milk and come quickly.', 'ટુકડો દૂધમાં રાખો અને જલદી આવો.')),
+   (('Mouth ulcers', 'મોઢામાં ચાંદાં'), ('An ulcer that stays over two weeks must be checked.', 'બે અઠવાડિયાંથી વધુ રહેતા ચાંદાની તપાસ જરૂરી છે.')),
+   (('Crooked teeth', 'વાંકાચૂકા દાંત'), ('Advice on whether and when to straighten them.', 'દાંત સીધા કરવા જોઈએ કે નહીં અને ક્યારે, તેની સલાહ.')),
+   (('Jaw pain', 'જડબાનો દુખાવો'), ('Clicking, stiffness or pain while opening the mouth.', 'મોઢું ખોલતાં અવાજ, જકડાવું કે દુખાવો.')),
+   (('Children’s teeth', 'બાળકોના દાંત'), ('First check-up, cavities and brushing habits.', 'પહેલી તપાસ, સડો અને બ્રશ કરવાની ટેવ.'))]),
+ dict(id='kaushal', tab='medicine', name=('Dr. Kaushal Patel', 'ડૉ. કૌશલ પટેલ'), role=('M.D. Medicine', 'એમ.ડી. મેડિસિન'), dept=('Medicine', 'મેડિસિન'), opd=[(840, 900), (1110, 1200)],
+  short=('Fever, diabetes, BP, thyroid, heart and breathing', 'તાવ, ડાયાબિટીસ, બીપી, થાઇરોઇડ, હૃદય અને શ્વાસ'),
+  intro=('For fever, sugar, blood pressure and other illness that is treated with medicine and regular follow-up.', 'તાવ, સુગર, બ્લડ પ્રેશર અને દવા તથા નિયમિત તપાસથી સારવાર થતી બીમારીઓ માટે.'),
+  main=[
+   (('Fever and infection', 'તાવ અને ચેપ'), [
+    (('Typhoid', 'ટાઇફોઇડ'), ('Long fever with weakness and stomach upset.', 'લાંબો તાવ, નબળાઈ અને પેટની તકલીફ.')),
+    (('Malaria', 'મેલેરિયા'), ('Fever with chills that comes and goes.', 'ઠંડી લાગીને આવતો-જતો તાવ.')),
+    (('Dengue', 'ડેન્ગ્યુ'), ('High fever with body ache. Platelets are watched with blood tests.', 'શરીરના દુખાવા સાથે ઊંચો તાવ. લોહીની તપાસથી પ્લેટલેટ્સ પર નજર રખાય છે.')),
+    (('Chikungunya and viral fever', 'ચિકનગુનિયા અને વાયરલ તાવ'), ('Fever with joint pain, cold or tiredness.', 'સાંધાના દુખાવા, શરદી કે થાક સાથે તાવ.'))]),
+   (('Long-term illness', 'લાંબા ગાળાની બીમારી'), [
+    (('Diabetes', 'ડાયાબિટીસ'), ('Sugar control, medicines and diet advice.', 'સુગર નિયંત્રણ, દવા અને ખોરાકની સલાહ.')),
+    (('High BP', 'હાઈ બીપી'), ('Often has no symptoms, so regular checks matter.', 'ઘણી વાર લક્ષણ નથી હોતાં, તેથી નિયમિત માપવું જરૂરી છે.')),
+    (('Thyroid', 'થાઇરોઇડ'), ('Tiredness, weight change or a swelling in the neck.', 'થાક, વજનમાં ફેરફાર કે ગળામાં સોજો.')),
+    (('Cholesterol', 'કોલેસ્ટ્રોલ'), ('A simple blood test shows the risk to your heart.', 'લોહીની સાદી તપાસથી હૃદય પરનું જોખમ જાણી શકાય.'))]),
+   (('Heart care', 'હૃદયની સારવાર'), [
+    (('Heart disease', 'હૃદયરોગ'), ('Assessment, medicines and follow-up.', 'તપાસ, દવા અને ફોલો-અપ.')),
+    (('Chest pain', 'છાતીનો દુખાવો'), ('This is an emergency. Call or come at once.', 'આ ઇમરજન્સી છે. તરત ફોન કરો અથવા આવો.'))]),
+   (('Chest and breathing', 'છાતી અને શ્વાસ'), [
+    (('Asthma', 'દમ (અસ્થમા)'), ('Wheezing or tight breathing, often at night.', 'શ્વાસમાં સીટી જેવો અવાજ કે શ્વાસ ચડવો, ઘણી વાર રાત્રે.')),
+    (('Pneumonia and long cough', 'ન્યુમોનિયા અને લાંબી ઉધરસ'), ('A cough beyond two weeks needs a chest check.', 'બે અઠવાડિયાંથી વધુ ઉધરસ રહે તો છાતીની તપાસ કરાવો.'))]),
+  ],
+  probs=[
+   (('Cold, cough and flu', 'શરદી, ઉધરસ અને ફ્લૂ'), ('Rest, fluids and medicine when needed.', 'આરામ, પ્રવાહી અને જરૂર પડે તો દવા.')),
+   (('Acidity and gas', 'એસિડિટી અને ગેસ'), ('Burning, bloating or sour burps.', 'બળતરા, પેટ ફૂલવું કે ખાટા ઓડકાર.')),
+   (('Loose motion and vomiting', 'ઝાડા અને ઊલટી'), ('Start ORS early. Come if there is blood or weakness.', 'વહેલું ORS શરૂ કરો. લોહી કે નબળાઈ હોય તો આવો.')),
+   (('Jaundice and liver problems', 'કમળો અને લિવરની તકલીફ'), ('Yellow eyes, dark urine or loss of appetite.', 'આંખો પીળી, ઘેરો પેશાબ કે ભૂખ ન લાગવી.')),
+   (('Urine infection', 'પેશાબનો ચેપ'), ('Burning, frequent urine or fever.', 'બળતરા, વારંવાર પેશાબ કે તાવ.')),
+   (('Kidney disease', 'કિડનીની બીમારી'), ('Swelling, less urine or raised creatinine.', 'સોજા, ઓછો પેશાબ કે વધેલું ક્રિએટિનિન.')),
+   (('Low haemoglobin', 'ઓછું હિમોગ્લોબિન'), ('Tiredness and breathlessness. The cause is found and treated.', 'થાક અને શ્વાસ ચડવો. કારણ શોધીને સારવાર.')),
+   (('Vitamin D and B12 deficiency', 'વિટામિન D અને B12 ની ઊણપ'), ('Body ache, tiredness or tingling.', 'શરીરનો દુખાવો, થાક કે ઝણઝણાટી.')),
+   (('Headache and migraine', 'માથાનો દુખાવો અને માઇગ્રેન'), ('Finding the cause before treating the pain.', 'દુખાવાની સારવાર પહેલાં કારણ શોધવું.')),
+   (('Giddiness', 'ચક્કર'), ('BP, sugar and the inner ear are common causes.', 'બીપી, સુગર અને અંદરના કાનની તકલીફ સામાન્ય કારણ છે.')),
+   (('Allergy', 'એલર્જી'), ('Sneezing, itching or rash that keeps returning.', 'વારંવાર છીંક, ખંજવાળ કે ચકામા.')),
+   (('Weakness on one side', 'શરીરની એક બાજુ નબળાઈ'), ('It may be a stroke. Come to emergency at once.', 'લકવો હોઈ શકે. તરત ઇમરજન્સીમાં આવો.')),
+   (('Health check-up', 'હેલ્થ ચેક-અપ'), ('Routine review of BP, sugar and reports.', 'બીપી, સુગર અને રિપોર્ટની નિયમિત તપાસ.'))]),
 ]
-OTHER = dict(id='other', tab='more', icon='places/hospital', dept=('Uro, endoscopy, cosmetic', 'યુરો, એન્ડોસ્કોપી, કોસ્મેટિક'),
-  intro=('These treatments are also available at Ami Hospital. Send a WhatsApp message for the visiting time.', 'આ સારવાર પણ અમી હોસ્પિટલમાં ઉપલબ્ધ છે. મુલાકાતના સમય માટે WhatsApp કરો.'),
-  items=[
-  ('body/kidneys', 'S', ('Kidney stone laser surgery', 'કિડનીની પથરીની લેસર સર્જરી'), ('PCNL or RIRS, chosen by the size and place of the stone.', 'પથરીના કદ અને જગ્યા પ્રમાણે PCNL અથવા RIRS.')),
-  ('specialties/urology', 'S', ('Ureteric stone', 'મૂત્રનળીની પથરી'), ('URS, with no cut on the body.', 'શરીર પર કાપા વગર URS.')),
-  ('body/prostate', 'S', ('Prostate surgery (TURP)', 'પ્રોસ્ટેટ સર્જરી (TURP)'), ('For weak flow and getting up often at night.', 'પેશાબની ધાર ધીમી હોય કે રાત્રે વારંવાર ઊઠવું પડે ત્યારે.')),
-  ('specialties/gastroenterology', 'O', ('Upper GI endoscopy', 'અપર GI એન્ડોસ્કોપી'), ('A camera test of the food pipe and stomach.', 'અન્નનળી અને હોજરીની કેમેરા તપાસ.')),
-  ('body/colon', 'O', ('Colonoscopy', 'કોલોનોસ્કોપી'), ('A camera test of the large intestine.', 'મોટા આંતરડાની કેમેરા તપાસ.')),
-  ('specialties/dermatology', 'S', ('Cosmetic surgery', 'કોસ્મેટિક સર્જરી'), ('A private talk about what is suitable for you.', 'તમારા માટે શું યોગ્ય છે તે અંગે ખાનગીમાં વાત.')),
-  ])
+# what the hospital offers; the first two are shown largest
+FAC = [
+ (('24×7 emergency OPD', '24×7 ઇમરજન્સી OPD'), ('Doctors, ICU and operation theatre ready at any hour, on any day.', 'ડૉક્ટર, ICU અને ઓપરેશન થિયેટર કોઈ પણ દિવસે, કોઈ પણ સમયે તૈયાર.')),
+ (('Mediclaim and cashless', 'મેડિક્લેમ અને કેશલેસ'), ('Send your policy on WhatsApp and we will help with the papers.', 'તમારી પોલિસી WhatsApp પર મોકલો, કાગળોમાં અમે મદદ કરીશું.')),
+ (('Major operation theatre', 'મેજર ઓપરેશન થિયેટર'), ('For planned and emergency surgery', 'પ્લાન કરેલી અને ઇમરજન્સી સર્જરી માટે')),
+ (('Minor operation theatre', 'માઇનર ઓપરેશન થિયેટર'), ('For stitches, dressing and small procedures', 'ટાંકા, ડ્રેસિંગ અને નાની સારવાર માટે')),
+ (('ICU', 'ICU'), ('Close watch for serious patients', 'ગંભીર દર્દીઓ પર સતત દેખરેખ')),
+ (('Lab and diagnostics', 'લેબ અને ડાયગ્નોસ્ટિક'), ('Laboratory, digital X-ray and sonography', 'લેબોરેટરી, ડિજિટલ એક્સ-રે અને સોનોગ્રાફી')),
+ (('Special room', 'સ્પેશિયલ રૂમ'), ('A private room for one patient', 'એક દર્દી માટે અલગ રૂમ')),
+ (('Semi-special room', 'સેમી સ્પેશિયલ રૂમ'), ('A shared room with fewer beds', 'ઓછા બેડવાળો રૂમ')),
+ (('General ward', 'જનરલ વોર્ડ'), ('Economical beds with nursing care', 'નર્સિંગ સંભાળ સાથે પરવડે તેવા બેડ')),
+ (('Medical store', 'મેડિકલ સ્ટોર'), ('Medicines in the hospital', 'દવા હોસ્પિટલમાં જ')),
+]
 
 # surgery table: group, name, signs, how it is done, looking after you afterwards
 SURG = [
@@ -142,8 +215,6 @@ CARE = [
  ('people/nurse', ('Someone is here at night', 'રાત્રે પણ સંભાળ'), ('Emergency, ICU and ward care run day and night.', 'ઇમરજન્સી, ICU અને વોર્ડ દિવસ-રાત ચાલુ.')),
  ('symbols/health', ('Care goes on after you go home', 'ઘરે ગયા પછી પણ'), ('Follow-up visits, dressing and a number you can message.', 'ફોલો-અપ, ડ્રેસિંગ અને મેસેજ કરી શકાય તેવો નંબર.')),
 ]
-FAC = [('vehicles/ambulance', ('24×7 emergency', '24×7 ઇમરજન્સી')), ('specialties/intensive-care_unit', ('ICU', 'ICU')), ('objects/insurance-card', ('Cashless facility', 'કેશલેસ સુવિધા')), ('devices/xray', ('Digital X-ray', 'ડિજિટલ એક્સ-રે')),
-       ('devices/ultrasound-scanner', ('Sonography', 'સોનોગ્રાફી')), ('devices/microscope', ('Laboratory', 'લેબોરેટરી')), ('symbols/pharmacy', ('Medical store', 'મેડિકલ સ્ટોર')), ('devices/inpatient', ('Special room and ward', 'સ્પેશિયલ રૂમ અને વોર્ડ'))]
 PH = [('building', 1448, 900, ('Ami Hospital, Waghodia Road', 'અમી હોસ્પિટલ, વાઘોડિયા રોડ')), ('waiting', 1448, 1086, ('Waiting area', 'વેઇટિંગ એરિયા')), ('ot', 1164, 840, ('Operation theatre', 'ઓપરેશન થિયેટર')), ('room', 1110, 906, ('Special room', 'સ્પેશિયલ રૂમ')),
       ('ward', 1360, 906, ('General ward', 'જનરલ વોર્ડ')), ('reception', 1050, 900, ('Reception', 'રિસેપ્શન')), ('dental', 656, 906, ('Dental room', 'ડેન્ટલ રૂમ'))]
 ADDR = ('Opp. Adarsh Hostel, near Ambe School, Bapod Jakat Naka, Waghodia Road, Vadodara, Gujarat 390019', 'આદર્શ હોસ્ટેલ સામે, અંબે સ્કૂલ પાસે, બાપોદ જકાત નાકા, વાઘોડિયા રોડ, વડોદરા, ગુજરાત 390019')
@@ -159,6 +230,7 @@ CASHLESS = [
 STRIP = [('Ortho care', 'હાડકાંની સારવાર'), ('Dental services', 'દાંતની સારવાર'), ('Surgical care', 'સર્જરી'), ('Medicine and fever care', 'તાવ અને બીમારીની સારવાર'), ('Joint and knee care', 'સાંધા અને ઘૂંટણની સારવાર'), ('Laser treatment', 'લેસર સારવાર'),
          ('Kidney stone care', 'પથરીની સારવાર'), ('Diabetes and BP care', 'ડાયાબિટીસ અને બીપીની સારવાર'), ('Accident care', 'અકસ્માતની સારવાર'), ('Children’s teeth', 'બાળકોના દાંત'), ('Cosmetic care', 'કોસ્મેટિક સારવાર'), ('24×7 emergency', '24×7 ઇમરજન્સી')]
 # which surgery details open under which service name
-SURG_OF = {'Hernia': ['Hernia (eTEP)'], 'Gall bladder stone': ['Gall bladder stone'], 'Appendix pain': ['Appendix'], 'Piles': ['Piles'], 'Fissure': ['Fissure'], 'Fistula': ['Fistula'],
-           'Fracture': ['Fracture fixation'], 'Spine surgery': ['Spine surgery'], 'Knee and hip replacement': ['Knee or hip replacement (TKR / THR)'], 'Arthroscopy': ['Arthroscopy'], 'Dental implant': ['Dental implant'],
-           'Kidney stone laser surgery': ['PCNL', 'RIRS'], 'Ureteric stone': ['URS'], 'Prostate surgery (TURP)': ['Prostate (TURP)']}
+SURG_OF = {'Hernia': ['Hernia (eTEP)'], 'Gall bladder stone': ['Gall bladder stone'], 'Appendix': ['Appendix'], 'Piles': ['Piles'], 'Fissure': ['Fissure'], 'Fistula': ['Fistula'],
+           'Kidney stone laser (RIRS)': ['RIRS'], 'Large kidney stone (PCNL)': ['PCNL'], 'Ureteric stone laser (URS)': ['URS'], 'Prostate surgery (TURP)': ['Prostate (TURP)'],
+           'Fracture': ['Fracture fixation'], 'Spine surgery': ['Spine surgery'], 'Knee replacement (TKR)': ['Knee or hip replacement (TKR / THR)'], 'Hip replacement (THR)': ['Knee or hip replacement (TKR / THR)'],
+           'Keyhole joint surgery': ['Arthroscopy'], 'Dental implant': ['Dental implant']}
