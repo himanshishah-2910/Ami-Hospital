@@ -93,6 +93,36 @@ $$('.lanes').forEach(box => {
   });
 });
 
+// moving lines: run by themselves, stop under a finger or the mouse, can be pulled, then run on
+if (!calm) $$('.run,.lane').forEach(box => {
+  const row = box.firstElementChild, dir = box.classList.contains('back') ? -1 : 1;
+  let half = 0, x = 0, v = 0, held = false, over = false, from = null, moved = false, rest = 0, last = 0, raf = 0;
+  box.classList.add('pull');
+  new ResizeObserver(() => { half = row.offsetWidth / 2; }).observe(row);
+  const step = now => {
+    const dt = Math.min(50, now - (last || now)); last = now;
+    if (!held) {
+      if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.996, dt); } // glides on after a pull
+      else if (!over && now > rest && !box.matches(':focus-within')) x += dir * .034 * dt;
+    }
+    if (half) { x = (x % half + half) % half; row.style.transform = `translate3d(${-x}px,0,0)`; }
+    raf = requestAnimationFrame(step);
+  };
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); last = 0; if (e.isIntersecting) raf = requestAnimationFrame(step); }).observe(box);
+  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = true; });
+  box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') over = false; });
+  box.addEventListener('pointerdown', e => { if (e.button) return; held = true; moved = false; v = 0; from = { p: e.clientX, x, at: e.clientX, t: e.timeStamp }; });
+  addEventListener('pointermove', e => {
+    if (!held) return; const d = e.clientX - from.p;
+    if (!moved && Math.abs(d) > 6) { moved = true; try { box.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (moved) { x = from.x - d; const dt = e.timeStamp - from.t; if (dt > 0) v = Math.max(-2, Math.min(2, (from.at - e.clientX) / dt)); from.at = e.clientX; from.t = e.timeStamp; }
+  });
+  const free = e => { if (!held) return; held = false; rest = performance.now() + 900; if (!moved || e.type === 'pointercancel' || e.timeStamp - from.t > 80) v = 0; };
+  addEventListener('pointerup', free); addEventListener('pointercancel', free);
+  box.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  box.addEventListener('dragstart', e => e.preventDefault());
+});
+
 // photo viewer
 const v = $('#view'), ph = $$('.ph'); let at = 0;
 if (v && ph.length) {
@@ -117,7 +147,7 @@ const slide = new IntersectionObserver(es => es.forEach(x => { const c = x.targe
 const wide = innerWidth > 700;
 const set = (q, f) => $$(q).forEach((el, i) => { const p = f(i); for (const k in p) el.style.setProperty('--' + k, p[k]); const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight) el.classList.add('on'); el.classList.add('mv'); slide.observe(el); });
 set('.hd', () => ({}));
-set('.cards>li,.depts a,.reach>a,.fac li', i => ({ y: '26px', d: wide ? i % 4 * .06 + 's' : '0s' }));
+set('.cards>li,.depts a,.reach>a', i => ({ y: '26px', d: wide ? i % 4 * .06 + 's' : '0s' }));
 set('.prof aside', () => ({ x: '-28px' })); set('.role-in', () => ({ x: '28px' }));
 set('.ph', i => ({ x: i % 2 ? '24px' : '-24px' }));
 set('.two>*', i => ({ x: i % 2 ? '28px' : '-28px' }));

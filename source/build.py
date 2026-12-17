@@ -76,17 +76,22 @@ def steps(items, n): return f'<ol class="cards c{n} num">' + ''.join(f'<li><b>{k
 
 def face(d, lazy=True): return f'<span class="pic"><img src="assets/img/dr-{d["id"]}.jpg" width="900" height="1080" alt="{d["name"][0]}"{" loading=%slazy%s" % (chr(34), chr(34)) if lazy else ""}></span>'
 def en(x): return f'<h2 class="en">{x}</h2>'  # these two headings stay in English in both languages
+def facility(f):
+    """One small block: symbol, name, one line. 24x7 calls, cashless opens WhatsApp."""
+    ic, a, x = f; body = f'{icon(ic)}<span><b>{t(a)}</b>{t(x)}</span>'
+    if a[0] == C.MAIN[0]: return f'<li class="hot"><a href="tel:{C.TEL}">{body}</a></li>'
+    if a[0] == C.MAIN[1]: return '<li>' + out(wa('Hello Ami Hospital, I have a question about cashless treatment.'), body) + '</li>'
+    return f'<li><div>{body}</div></li>'
 def facilities(all_=True):
-    """Each facility in its own block. Home shows the main ones, the services page shows all."""
-    b = ''
-    for k, (pic, a, x) in enumerate(C.FAC if all_ else C.FAC[:C.MAIN]):
-        act = f'<a class="btn" href="tel:{C.TEL}">{ui("phone")}{C.SHOW}</a>' if k == 0 else out(wa('Hello Ami Hospital, I have a question about cashless treatment.'), ui('wa') + t(('Send your policy', 'પોલિસી મોકલો')), 'btn') if k == 1 else ''
-        img = f'<img src="assets/img/{pic}.jpg" alt="{a[0]}" loading="lazy">' if pic else ''
-        b += f'<li class="{"hot" if k == 0 else "pale" if k == 1 else ""}">{img}<h3>{t(a)}</h3><p>{t(x)}</p>{act}</li>'
-    more = '' if all_ else f'<p class="mid"><a class="btn" href="{L("services", "facilities")}">{t(("See all facilities", "બધી સુવિધાઓ જુઓ"))}</a></p>'
-    return f'<section class="fac dark"{" id=%sfacilities%s" % (chr(34), chr(34)) if all_ else ""}><div class="in">{en("Our main facilities")}<ul>{b}</ul>{more}</div></section>'
+    """Home shows the main ones, the services page shows all, in groups."""
+    if all_:
+        b = '<div class="fgs">' + ''.join(f'<div><h3>{t(h)}</h3><ul class="fc">{"".join(map(facility, x))}</ul></div>' for h, x in C.FAC) + '</div>'
+    else:
+        by = {f[1][0]: f for _, x in C.FAC for f in x}
+        b = f'<ul class="fc six">{"".join(facility(by[n]) for n in C.MAIN)}</ul><p class="mid"><a class="more" href="{L("services", "facilities")}">{t(("See all facilities", "બધી સુવિધાઓ જુઓ"))}</a></p>'
+    return f'<section class="fac{" mist" if all_ else ""}"{" id=%sfacilities%s" % (chr(34), chr(34)) if all_ else ""}><div class="sec in"><div class="hd">{en("Our main facilities")}</div>{b}</div></section>'
 def also():
-    rows = ''.join(f'<div class="run{" back" if n % 2 else ""}{" key" if n == 0 else ""}"><ul>{"".join(f"<li>{t(x)}</li>" for x in r)}</ul><ul aria-hidden="true">{"".join(f"<li>{t(x)}</li>" for x in r)}</ul></div>' for n, r in enumerate(C.ALSO))
+    rows = ''.join(f'<div class="run{" back" if n % 2 else ""}{" key" if n == 0 else ""}"><ul>{"".join(f"<li>{t(x)}</li>" for x in r)}{"".join(f"<li aria-hidden=%strue%s>{t(x)}</li>" % (chr(34), chr(34)) for x in r)}</ul></div>' for n, r in enumerate(C.ALSO))
     return f'<section class="avail" id="also"><div class="in">{en("All these surgeries and treatments are available here")}</div>{rows}</section>'
 
 def p_index():
@@ -103,9 +108,9 @@ def p_index():
         ticks([('Your problem and choices explained in simple words', 'તમારી તકલીફ અને વિકલ્પોની સરળ શબ્દોમાં સમજ'), ('X-ray, sonography and laboratory in the hospital', 'એક્સ-રે, સોનોગ્રાફી અને લેબોરેટરી હોસ્પિટલમાં'), ('Sensitive problems heard in private', 'અંગત તકલીફો ખાનગીમાં સાંભળવામાં આવે છે')])) + '</div>' + \
     sec(('Which care do you need?', 'તમને કઈ સારવાર જોઈએ છે?'), ('Choose a department to meet the doctor and see what is treated.', 'વિભાગ પસંદ કરો, ડૉક્ટરને મળો અને જુઓ કઈ સારવાર થાય છે.'), f'<div class="depts">{dep}</div>', True) + \
     facilities(False) + \
-    sec(('OPD, Monday to Saturday', 'OPD, સોમવારથી શનિવાર'), ('Message before you come so you wait less.', 'ઓછી રાહ જોવી પડે તે માટે આવતાં પહેલાં મેસેજ કરો.'), f'<div class="box">{opd_table()}</div>') + \
-    sec(('How we look after you', 'અમે તમારી સંભાળ કેવી રીતે રાખીએ છીએ'), None, care, True) + \
-    sec(('How cashless treatment works', 'કેશલેસ સારવાર કેવી રીતે થાય છે'), ('Approval and cover depend on your insurance company and policy.', 'મંજૂરી અને કવર તમારી વીમા કંપની અને પોલિસી પર આધાર રાખે છે.'), steps([(a, f'<p>{t(b)}</p>') for a, b in C.CASHLESS], 4))
+    sec(('OPD, Monday to Saturday', 'OPD, સોમવારથી શનિવાર'), ('Message before you come so you wait less.', 'ઓછી રાહ જોવી પડે તે માટે આવતાં પહેલાં મેસેજ કરો.'), f'<div class="box">{opd_table()}</div>', True) + \
+    sec(('How we look after you', 'અમે તમારી સંભાળ કેવી રીતે રાખીએ છીએ'), None, care) + \
+    sec(('How cashless treatment works', 'કેશલેસ સારવાર કેવી રીતે થાય છે'), ('Approval and cover depend on your insurance company and policy.', 'મંજૂરી અને કવર તમારી વીમા કંપની અને પોલિસી પર આધાર રાખે છે.'), steps([(a, f'<p>{t(b)}</p>') for a, b in C.CASHLESS], 4), True)
 
 H = [('Signs you may notice', 'દેખાતાં લક્ષણો'), ('How it is done', 'કેવી રીતે થાય છે'), ('Care afterwards', 'પછીની સંભાળ')]
 ROWS = {r[1][0]: r for r in C.SURG}

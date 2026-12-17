@@ -83,22 +83,30 @@ DOCTORS = [
    ('O', ('Health check-up', 'હેલ્થ ચેક-અપ'), ('Routine review of BP, sugar and reports.', 'બીપી, સુગર અને રિપોર્ટની નિયમિત તપાસ.')),
   ]),
 ]
-# what the hospital offers, one block each: photo or '', name, one line. The first MAIN blocks also show on the home page.
-MAIN = 6
+# what the hospital offers, in groups: symbol, name, one line. MAIN names also show on the home page.
+MAIN = ['Open 24×7', 'Mediclaim and cashless', 'Laboratory', 'Diagnosis', 'Endoscopy', 'Colonoscopy']
 FAC = [
- ('', ('Open 24×7', '24×7 ખુલ્લું'), ('Emergency care at any hour, on any day. Call before you leave home if you can.', 'કોઈ પણ દિવસે, કોઈ પણ સમયે ઇમરજન્સી સારવાર. શક્ય હોય તો ઘરેથી નીકળતાં પહેલાં ફોન કરો.')),
- ('', ('Mediclaim and cashless', 'મેડિક્લેમ અને કેશલેસ'), ('Send your policy on WhatsApp and we will help with the papers.', 'તમારી પોલિસી WhatsApp પર મોકલો, કાગળોમાં અમે મદદ કરીશું.')),
- ('', ('Laboratory', 'લેબોરેટરી'), ('Blood and urine tests in the hospital.', 'લોહી અને પેશાબની તપાસ હોસ્પિટલમાં જ.')),
- ('', ('Diagnosis', 'નિદાન'), ('Digital X-ray and sonography in the hospital.', 'ડિજિટલ એક્સ-રે અને સોનોગ્રાફી હોસ્પિટલમાં જ.')),
- ('', ('Endoscopy', 'એન્ડોસ્કોપી'), ('Upper GI: a camera test of the food pipe and stomach, for acidity, pain or trouble swallowing.', 'અપર GI: અન્નનળી અને હોજરીની કેમેરા તપાસ. એસિડિટી, દુખાવો કે ગળવામાં તકલીફ માટે.')),
- ('', ('Colonoscopy', 'કોલોનોસ્કોપી'), ('Lower GI: a camera test of the large intestine, for bleeding or a lasting change in bowel habits.', 'લોઅર GI: મોટા આંતરડાની કેમેરા તપાસ. લોહી પડવું કે મળની આદતમાં લાંબા સમયથી ફેરફાર માટે.')),
- ('ot', ('Major operation theatre', 'મેજર ઓપરેશન થિયેટર'), ('For planned and emergency surgery.', 'પ્લાન કરેલી અને ઇમરજન્સી સર્જરી માટે.')),
- ('room', ('Special room', 'સ્પેશિયલ રૂમ'), ('A private room for one patient.', 'એક દર્દી માટે અલગ રૂમ.')),
- ('ward', ('General ward', 'જનરલ વોર્ડ'), ('Economical beds with nursing care.', 'નર્સિંગ સંભાળ સાથે પરવડે તેવા બેડ.')),
- ('', ('Minor operation theatre', 'માઇનર ઓપરેશન થિયેટર'), ('For stitches, dressing and small procedures.', 'ટાંકા, ડ્રેસિંગ અને નાની સારવાર માટે.')),
- ('', ('ICU', 'ICU'), ('Close watch for serious patients, day and night.', 'ગંભીર દર્દીઓ પર દિવસ-રાત દેખરેખ.')),
- ('', ('Semi-special room', 'સેમી સ્પેશિયલ રૂમ'), ('A shared room with fewer beds.', 'ઓછા બેડવાળો રૂમ.')),
- ('', ('Medical store', 'મેડિકલ સ્ટોર'), ('Medicines are available in the hospital.', 'દવા હોસ્પિટલમાં જ ઉપલબ્ધ.')),
+ (('Emergency and support', 'ઇમરજન્સી અને સહાય'), [
+  ('vehicles/ambulance', ('Open 24×7', '24×7 ખુલ્લું'), ('Emergency care at any hour, on any day. Call before you leave home if you can.', 'કોઈ પણ દિવસે, કોઈ પણ સમયે ઇમરજન્સી સારવાર. શક્ય હોય તો ઘરેથી નીકળતાં પહેલાં ફોન કરો.')),
+  ('objects/insurance-card', ('Mediclaim and cashless', 'મેડિક્લેમ અને કેશલેસ'), ('Send your policy on WhatsApp and we will help with the papers.', 'તમારી પોલિસી WhatsApp પર મોકલો, કાગળોમાં અમે મદદ કરીશું.')),
+  ('medications/medicines', ('Medical store', 'મેડિકલ સ્ટોર'), ('Medicines are available in the hospital.', 'દવા હોસ્પિટલમાં જ ઉપલબ્ધ.')),
+ ]),
+ (('Tests', 'તપાસ'), [
+  ('devices/microscope', ('Laboratory', 'લેબોરેટરી'), ('Blood and urine tests in the hospital.', 'લોહી અને પેશાબની તપાસ હોસ્પિટલમાં જ.')),
+  ('devices/xray', ('Diagnosis', 'નિદાન'), ('Digital X-ray and sonography in the hospital.', 'ડિજિટલ એક્સ-રે અને સોનોગ્રાફી હોસ્પિટલમાં જ.')),
+  ('body/stomach', ('Endoscopy', 'એન્ડોસ્કોપી'), ('Upper GI: a camera test of the food pipe and stomach, for acidity, pain or trouble swallowing.', 'અપર GI: અન્નનળી અને હોજરીની કેમેરા તપાસ. એસિડિટી, દુખાવો કે ગળવામાં તકલીફ માટે.')),
+  ('body/colon', ('Colonoscopy', 'કોલોનોસ્કોપી'), ('Lower GI: a camera test of the large intestine, for bleeding or a lasting change in bowel habits.', 'લોઅર GI: મોટા આંતરડાની કેમેરા તપાસ. લોહી પડવું કે મળની આદતમાં લાંબા સમયથી ફેરફાર માટે.')),
+ ]),
+ (('Operations', 'ઓપરેશન'), [
+  ('specialties/general-surgery', ('Major operation theatre', 'મેજર ઓપરેશન થિયેટર'), ('For planned and emergency surgery.', 'પ્લાન કરેલી અને ઇમરજન્સી સર્જરી માટે.')),
+  ('devices/stitches', ('Minor operation theatre', 'માઇનર ઓપરેશન થિયેટર'), ('For stitches, dressing and small procedures.', 'ટાંકા, ડ્રેસિંગ અને નાની સારવાર માટે.')),
+  ('specialties/intensive-care_unit', ('ICU', 'ICU'), ('Close watch for serious patients, day and night.', 'ગંભીર દર્દીઓ પર દિવસ-રાત દેખરેખ.')),
+ ]),
+ (('Rooms', 'રૂમ'), [
+  ('devices/hospitalized', ('Special room', 'સ્પેશિયલ રૂમ'), ('A private room for one patient.', 'એક દર્દી માટે અલગ રૂમ.')),
+  ('devices/inpatient', ('Semi-special room', 'સેમી સ્પેશિયલ રૂમ'), ('A shared room with fewer beds.', 'ઓછા બેડવાળો રૂમ.')),
+  ('devices/inpatient', ('General ward', 'જનરલ વોર્ડ'), ('Economical beds with nursing care.', 'નર્સિંગ સંભાળ સાથે પરવડે તેવા બેડ.')),
+ ]),
 ]
 # moving lines on the services page: what is treated besides the names under each doctor
 ALSO = [
