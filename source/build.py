@@ -75,18 +75,23 @@ def split(pic, title, text, body, flip=False, mist=False):
 def steps(items, n): return f'<ol class="cards c{n} num">' + ''.join(f'<li><b>{k + 1:02d}</b><h3>{t(a)}</h3>{b}</li>' for k, (a, b) in enumerate(items)) + '</ol>'
 
 def face(d, lazy=True): return f'<span class="pic"><img src="assets/img/dr-{d["id"]}.jpg" width="900" height="1080" alt="{d["name"][0]}"{" loading=%slazy%s" % (chr(34), chr(34)) if lazy else ""}></span>'
-def facilities():
-    """The band that says what the hospital has: two large tiles, then the rest."""
-    (e, ed), (m, md), *rest = C.FAC
-    return f'''<section class="fac dark" id="facilities"><div class="in"><h2>{t(("Facilities in our hospital", "અમારી હોસ્પિટલની સુવિધાઓ"))}</h2><div class="lead">
-<div class="tile hot"><h3>{t(e)}</h3><p>{t(ed)}</p><a class="btn" href="tel:{C.TEL}">{ui("phone")}{C.SHOW}</a></div>
-<div class="tile"><h3>{t(m)}</h3><p>{t(md)}</p>{out(wa("Hello Ami Hospital, I have a question about cashless treatment."), ui("wa") + t(("Send your policy", "પોલિસી મોકલો")), "btn")}</div>
-<img src="assets/img/ot.jpg" width="1164" height="840" alt="Operation theatre" loading="lazy"></div>
-<ul>{"".join(f"<li><b>{t(a)}</b>{t(b)}</li>" for a, b in rest)}</ul></div></section>'''
+def en(x): return f'<h2 class="en">{x}</h2>'  # these two headings stay in English in both languages
+def facilities(all_=True):
+    """Each facility in its own block. Home shows the main ones, the services page shows all."""
+    b = ''
+    for k, (pic, a, x) in enumerate(C.FAC if all_ else C.FAC[:C.MAIN]):
+        act = f'<a class="btn" href="tel:{C.TEL}">{ui("phone")}{C.SHOW}</a>' if k == 0 else out(wa('Hello Ami Hospital, I have a question about cashless treatment.'), ui('wa') + t(('Send your policy', 'પોલિસી મોકલો')), 'btn') if k == 1 else ''
+        img = f'<img src="assets/img/{pic}.jpg" alt="{a[0]}" loading="lazy">' if pic else ''
+        b += f'<li class="{"hot" if k == 0 else "pale" if k == 1 else ""}">{img}<h3>{t(a)}</h3><p>{t(x)}</p>{act}</li>'
+    more = '' if all_ else f'<p class="mid"><a class="btn" href="{L("services", "facilities")}">{t(("See all facilities", "બધી સુવિધાઓ જુઓ"))}</a></p>'
+    return f'<section class="fac dark"{" id=%sfacilities%s" % (chr(34), chr(34)) if all_ else ""}><div class="in">{en("Our main facilities")}<ul>{b}</ul>{more}</div></section>'
+def also():
+    rows = ''.join(f'<div class="run{" back" if n % 2 else ""}{" key" if n == 0 else ""}"><ul>{"".join(f"<li>{t(x)}</li>" for x in r)}</ul><ul aria-hidden="true">{"".join(f"<li>{t(x)}</li>" for x in r)}</ul></div>' for n, r in enumerate(C.ALSO))
+    return f'<section class="avail" id="also"><div class="in">{en("All these surgeries and treatments are available here")}</div>{rows}</section>'
 
 def p_index():
     run = ''.join(f'<li><span class="node"></span>{t(x)}</li>' for x in C.STRIP) * 2
-    dep = ''.join(f'<a href="{L("services", d["tab"])}">{face(d)}<span class="tx">{t(d["dept"])}<b>{t(d["name"])}</b><small>{t(d["short"])}</small></span></a>' for d in C.DOCTORS)
+    dep = ''.join(f'<a href="{L("services", d["tab"])}">{face(d)}<span class="tx">{t(d["dept"])}<b>{t(d["name"])}</b><em class="exp">{t(d["exp"])}</em><small>{t(d["short"])}</small></span></a>' for d in C.DOCTORS)
     care = '<ul class="cards c4">' + ''.join(f'<li>{icon(i)}<h3>{t(a)}</h3><p>{t(b)}</p></li>' for i, a, b in C.CARE) + '</ul>'
     return f"""<section class="hero dark"><div class="in"><div><h1>{t(("Your care comes first.", "તમારી સંભાળ સૌથી પહેલાં."))}</h1>
 <p>{t(("Surgery, orthopedics, medicine and dental care under one roof on Waghodia Road, Vadodara.", "વડોદરાના વાઘોડિયા રોડ પર સર્જરી, ઓર્થોપેડિક, મેડિસિન અને દાંતની સારવાર એક જ જગ્યાએ."))}</p>
@@ -97,32 +102,33 @@ def p_index():
     f'<div id="about">' + split(own('waiting', 1448, 1086, 'Waiting area'), ('Good treatment starts with listening', 'સારી સારવારની શરૂઆત સાંભળવાથી થાય છે'), ('Illness worries the whole family. Ami Hospital brings surgeons, an orthopedic doctor, a physician and a dentist together, so your family can get most of its care in one place, calmly and clearly.', 'બીમારી આખા પરિવારને ચિંતામાં મૂકે છે. અમી હોસ્પિટલમાં સર્જન, ઓર્થોપેડિક ડૉક્ટર, ફિઝિશિયન અને ડેન્ટિસ્ટ સાથે મળીને કામ કરે છે, જેથી પરિવારને મોટા ભાગની સારવાર એક જ જગ્યાએ, શાંતિથી અને સ્પષ્ટ સમજ સાથે મળે.'),
         ticks([('Your problem and choices explained in simple words', 'તમારી તકલીફ અને વિકલ્પોની સરળ શબ્દોમાં સમજ'), ('X-ray, sonography and laboratory in the hospital', 'એક્સ-રે, સોનોગ્રાફી અને લેબોરેટરી હોસ્પિટલમાં'), ('Sensitive problems heard in private', 'અંગત તકલીફો ખાનગીમાં સાંભળવામાં આવે છે')])) + '</div>' + \
     sec(('Which care do you need?', 'તમને કઈ સારવાર જોઈએ છે?'), ('Choose a department to meet the doctor and see what is treated.', 'વિભાગ પસંદ કરો, ડૉક્ટરને મળો અને જુઓ કઈ સારવાર થાય છે.'), f'<div class="depts">{dep}</div>', True) + \
-    facilities() + \
+    facilities(False) + \
     sec(('OPD, Monday to Saturday', 'OPD, સોમવારથી શનિવાર'), ('Message before you come so you wait less.', 'ઓછી રાહ જોવી પડે તે માટે આવતાં પહેલાં મેસેજ કરો.'), f'<div class="box">{opd_table()}</div>') + \
     sec(('How we look after you', 'અમે તમારી સંભાળ કેવી રીતે રાખીએ છીએ'), None, care, True) + \
     sec(('How cashless treatment works', 'કેશલેસ સારવાર કેવી રીતે થાય છે'), ('Approval and cover depend on your insurance company and policy.', 'મંજૂરી અને કવર તમારી વીમા કંપની અને પોલિસી પર આધાર રાખે છે.'), steps([(a, f'<p>{t(b)}</p>') for a, b in C.CASHLESS], 4))
 
 H = [('Signs you may notice', 'દેખાતાં લક્ષણો'), ('How it is done', 'કેવી રીતે થાય છે'), ('Care afterwards', 'પછીની સંભાળ')]
 ROWS = {r[1][0]: r for r in C.SURG}
+TAG = {'O': ('OPD', 'OPD'), 'S': ('Operation', 'ઓપરેશન'), 'B': ('OPD or operation', 'OPD અથવા ઓપરેશન')}
 def name(it):
     """One service: a name to point at or tap, and the details that open."""
-    a, b = it; ks = C.SURG_OF.get(a[0], [])
-    rows = ''.join('<dl>' + ''.join(f'<div><dt>{t(h)}</dt><dd>{t(x)}</dd></div>' for h, x in zip(H, ROWS[k][2:])) + '</dl>' for k in ks)
-    tag = f' <span class="tag S">{t(("Operation", "ઓપરેશન"))}</span>' if ks else ''
-    return f'<div class="nm"><button aria-expanded="false">{t(a)}</button><div class="dt" hidden><h3>{t(a)}{tag}</h3><p>{t(b)}</p>{rows}</div></div>'
+    ty, a, b = it
+    rows = ''.join('<dl>' + ''.join(f'<div><dt>{t(h)}</dt><dd>{t(x)}</dd></div>' for h, x in zip(H, ROWS[k][2:])) + '</dl>' for k in C.SURG_OF.get(a[0], []))
+    return f'<div class="nm{" hi" if a[0] in C.HI else ""}"><button aria-expanded="false">{t(a)}</button><div class="dt" hidden><h3>{t(a)} <span class="tag {ty}">{t(TAG[ty])}</span></h3><p>{t(b)}</p>{rows}</div></div>'
 assert {x for v in C.SURG_OF.values() for x in v} == set(ROWS), 'every surgery must be reachable'
 def p_services():
     out_ = ''
     jump = ''.join(f'<a href="{L("services", d["tab"])}">{t(d["dept"])}</a>' for d in C.DOCTORS) + f'<a href="{L("services", "facilities")}">{t(("Facilities", "સુવિધાઓ"))}</a>'
     for n, d in enumerate(C.DOCTORS):
         opd = ''.join(f'<div><dt>{t(part(x))}</dt><dd>{rng(x, y)}</dd></div>' for x, y in d['opd'])
-        main = ''.join(f'<div class="grp{" hi" if g[0] in C.HI else ""}"><h3>{t(g)}</h3><div class="names">{"".join(map(name, x))}</div></div>' for g, x in d['main'])
+        op = [x for x in d['items'] if x[0] == 'S' or x[1][0] in C.SURG_OF]; od = [x for x in d['items'] if x not in op]
+        grp = lambda h, x: f'<h3 class="gh">{t(h)}</h3><div class="names">{"".join(map(name, x))}</div>' if x else ''
         out_ += f'''<section class="{"mist" if n % 2 else ""}" id="{d["tab"]}"><div class="sec in prof"><aside><div class="face">{face(d, n > 0)}{now(d)}</div><div class="tm"><dl>{opd}</dl><small>{t(("OPD, Monday to Saturday", "OPD, સોમવારથી શનિવાર"))}</small>{out(book(d), ui("wa") + t(("Book on WhatsApp", "WhatsApp પર બુક કરો")), "btn")}</div></aside>
-<div class="role-in"><div class="ttl"><h2>{t(d["name"])}</h2><b class="role">{t(d["role"])}</b></div><p>{t(d["intro"])}</p><div class="pick"><div class="grps">{main}</div><div class="show" aria-live="polite"></div><div class="also"><h3>{t(("Also treated in OPD", "OPD માં આ તકલીફોની પણ સારવાર"))}</h3><div class="names">{"".join(map(name, d["probs"]))}</div></div></div></div></div></section>'''
+<div class="role-in"><div class="ttl"><h2>{t(d["name"])}</h2><b class="role">{t(d["role"])}</b><em class="exp">{t(d["exp"])}</em></div><p>{t(d["intro"])}</p><div class="pick">{grp(("Operations available", "ઉપલબ્ધ ઓપરેશન"), op)}{grp(("Treated in OPD", "OPD માં સારવાર"), od)}<div class="show" aria-live="polite"><p class="hint">{t(("Point at or tap a name to read more.", "વધુ વાંચવા નામ પર કર્સર લાવો અથવા ટૅપ કરો."))}</p></div></div></div></div></section>'''
     S = [(('Before the operation', 'ઓપરેશન પહેલાં'), [('Examination, reports and a fitness check', 'તપાસ, રિપોર્ટ અને ફિટનેસ ચેક'), ('Choices, risks, stay and cost explained to you and your family', 'વિકલ્પો, જોખમ, રોકાણ અને ખર્ચની તમને અને પરિવારને સમજ'), ('Help with cashless papers', 'કેશલેસના કાગળોમાં મદદ')]),
          (('On the day', 'ઓપરેશનના દિવસે'), [('Identity, side and procedure checked again', 'નામ, બાજુ અને ઓપરેશનની ફરી ખાતરી'), ('Anaesthesia and monitoring through the operation', 'એનેસ્થેસિયા અને સતત દેખરેખ'), ('Your family is told when it is over', 'ઓપરેશન પૂરું થાય ત્યારે પરિવારને જાણ')]),
          (('Going home and after', 'ઘરે ગયા પછી'), [('Pain relief, food and walking advice', 'દુખાવામાં રાહત, ખોરાક અને ચાલવાની સલાહ'), ('Medicines explained, with a follow-up date', 'દવાની સમજ અને ફોલો-અપની તારીખ'), ('A number to message if something feels wrong', 'તકલીફ લાગે તો મેસેજ કરવા માટે નંબર')])]
-    return head(('Our services', 'અમારી સેવાઓ'), ('Meet each doctor and see the operations and OPD treatment available.', 'દરેક ડૉક્ટરને મળો અને ઉપલબ્ધ ઓપરેશન અને OPD સારવાર જુઓ.')) + f'<nav class="jump" aria-label="Departments"><div class="in">{jump}</div></nav>' + out_ + facilities() + \
+    return head(('Our services', 'અમારી સેવાઓ'), ('Meet each doctor and see the operations and OPD treatment available.', 'દરેક ડૉક્ટરને મળો અને ઉપલબ્ધ ઓપરેશન અને OPD સારવાર જુઓ.')) + f'<nav class="jump" aria-label="Departments"><div class="in">{jump}</div></nav>' + out_ + also() + facilities() + \
     sec(('If you need an operation, we stay with you', 'ઓપરેશન જરૂરી હોય તો દરેક પગલે અમે તમારી સાથે'), ('The right choice depends on your examination and reports.', 'યોગ્ય પસંદગી તમારી તપાસ અને રિપોર્ટ પર આધાર રાખે છે.'), steps([(a, ticks(b)) for a, b in S], 3) + f'<p class="adm"><b>{t(("Nayanaben A. Shah", "નયનાબેન એ. શાહ"))}</b>, {t(("Administration", "એડમિનિસ્ટ્રેશન"))}</p>')
 
 def chips(key, items): return f'<div class="chips" data-for="{key}" role="group" aria-label="Filter">' + ''.join(f'<button data-v="{v}" aria-pressed="{"true" if v == "all" else "false"}">{t(x)}</button>' for v, x in items) + '</div>'
